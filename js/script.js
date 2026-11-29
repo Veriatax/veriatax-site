@@ -128,27 +128,13 @@ document.addEventListener('DOMContentLoaded', () => {
 let currentLang = 'en';
 
 function initLang() {
-    // Check saved preference
-    try {
-        const saved = localStorage.getItem('veriatax-lang');
-        if (saved === 'de' || saved === 'en') {
-            currentLang = saved;
-        } else {
-            // Auto-detect from browser language
-            const browserLang = navigator.language || navigator.userLanguage || 'en';
-            currentLang = browserLang.startsWith('de') ? 'de' : 'en';
-        }
-    } catch (e) {
-        currentLang = 'en';
-    }
-
+    // Die Sprache gibt die Seite vor: / ist Englisch, /de/ ist Deutsch
+    currentLang = document.documentElement.lang === 'de' ? 'de' : 'en';
     applyLang(currentLang);
 }
 
 function toggleLang() {
-    currentLang = currentLang === 'en' ? 'de' : 'en';
-    applyLang(currentLang);
-    try { localStorage.setItem('veriatax-lang', currentLang); } catch(e) {}
+    window.spracheWechseln();   // zur anderen Sprachfassung, die Wahl wird gespeichert
 }
 
 function applyLang(lang) {

@@ -107,3 +107,25 @@ Alle Songs stehen in `_src/musik.json`. Daraus erzeugt das Skript:
 | `aehnlich` | optional: diese Songs stehen bei „Mehr von Veriatax“ vorne, danach alle übrigen, neueste zuerst |
 
 Wird ein Song aus `musik.json` gelöscht, bleibt sein Ordner unter `music/` liegen und muss von Hand entfernt werden.
+
+## Sprachen
+
+Die Seiten mit Inhalt gibt es zweimal: Englisch unter `/` und Deutsch unter `/de/`, zum Beispiel
+`/games/mindforge/` und `/de/games/mindforge/`. So finden Suchmaschinen auch die deutschen Texte.
+
+- **Der Ordner `de/` wird ganz vom Skript erzeugt. Dort nichts von Hand ändern.**
+  Das Skript nimmt die englische Seite und setzt die deutschen Texte aus ihrem Wörterbuch
+  (`pageTrans.de`, auf der Startseite `js/i18n.js`) direkt ins HTML. Bilder und Video wechseln auf die
+  deutsche Fassung (`data-src-de`), Links zeigen auf die deutschen Seiten.
+- Titel und Beschreibung der deutschen Seiten stehen in `_src/build.mjs` unter `META_DE`, bei Songs
+  kommen sie aus `musik.json`.
+- Welche Seiten eine deutsche Fassung haben, steht in `DEUTSCH`. Datenschutz, Impressum, Lizenzen und
+  die 404-Seite bleiben eine Seite mit Umschalter, weil dort beide Sprachen schon im HTML stehen.
+- Der Baustein `sprache` im Kopf jeder Seite setzt die hreflang-Angaben und leitet weiter:
+  - Englische Seite: Wer Deutsch gewählt hat oder einen deutschen Browser ohne Wahl nutzt, kommt zur deutschen Fassung.
+  - Deutsche Seite: Nur wer ausdrücklich Englisch gewählt hat, kommt zur englischen.
+  - Der Knopf DE/EN speichert die Wahl und wechselt die Seite.
+
+Neue Seite mit deutscher Fassung: den Pfad in `DEUTSCH` eintragen, Titel und Beschreibung in `META_DE`,
+die Markierung `<!-- gemeinsam:sprache -->` / `<!-- /gemeinsam:sprache -->` direkt nach `<link rel="canonical">`
+setzen und `initLang`/`toggleLang` wie auf den anderen Seiten schreiben.

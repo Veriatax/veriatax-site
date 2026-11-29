@@ -77,9 +77,33 @@ const esc = s => s.replace(/&/g, '&amp;');
 const i18n = k => (k ? ` data-i18n="${k}"` : '');
 
 const BAUSTEINE = {
-  navigation({ p, schalter }) {
+  // Sprachfassungen: hreflang fuer Suchmaschinen und die Weiterleitung zur gewaehlten Sprache.
+  // Englische Seite: gespeicherte Wahl "de" oder deutscher Browser -> deutsche Fassung.
+  // Deutsche Seite: nur eine ausdrueckliche Wahl "en" fuehrt zur englischen Fassung.
+  sprache({ lang, pfad }) {
+    const en = `/${pfad}`, de = `/de/${pfad}`;
+    return [
+      `<link rel="alternate" hreflang="en" href="https://veriatax.com${en}">`,
+      `<link rel="alternate" hreflang="de" href="https://veriatax.com${de}">`,
+      `<link rel="alternate" hreflang="x-default" href="https://veriatax.com${en}">`,
+      '<script>',
+      '(function () {',
+      `    var seite = '${lang}', andere = '${lang === 'en' ? de : en}', wahl = null;`,
+      "    try { wahl = localStorage.getItem('veriatax-lang'); } catch (e) {}",
+      "    var browserDe = (navigator.language || '').toLowerCase().indexOf('de') === 0;",
+      "    if (seite === 'en' ? (wahl === 'de' || (!wahl && browserDe)) : wahl === 'en') location.replace(andere + location.hash);",
+      '    window.spracheWechseln = function () {',
+      "        try { localStorage.setItem('veriatax-lang', seite === 'en' ? 'de' : 'en'); } catch (e) {}",
+      '        location.href = andere + location.hash;',
+      '    };',
+      '})();',
+      '</script>',
+    ];
+  },
+
+  navigation({ p, schalter, link, lang }) {
     const start = schalter.has('startseite');
-    const ziel = z => (start ? (z || '#') : p + z);
+    const ziel = z => (start ? (z || '#') : link(z));
     const klick = z => (start && !z ? ' onclick="scrollToTop(event)"' : '');
     return [
       '<header class="navbar" id="navbar">',
@@ -90,7 +114,7 @@ const BAUSTEINE = {
       '        </a>',
       '        <nav class="nav-links" id="navLinks">',
       ...NAVIGATION.map(([z, k, t]) => `            <a href="${ziel(z)}" class="nav-link"${klick(z)}${i18n(k)}>${t}</a>`),
-      '            <button class="lang-toggle" id="langToggle" onclick="toggleLang()" title="Sprache / Language">DE</button>',
+      `            <button class="lang-toggle" id="langToggle" onclick="toggleLang()" title="Sprache / Language">${lang === 'de' ? 'EN' : 'DE'}</button>`,
       '        </nav>',
       '        <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">',
       '            <span></span><span></span><span></span>',
@@ -100,7 +124,7 @@ const BAUSTEINE = {
     ];
   },
 
-  fusszeile({ p, schalter }) {
+  fusszeile({ p, schalter, link }) {
     const z = [
       `<footer class="site-footer${schalter.has('flach') ? ' flach' : ''}">`,
       '    <div class="site-footer-brand">',
@@ -108,7 +132,7 @@ const BAUSTEINE = {
       '        <span>VERIATAX INTERACTIVE</span>',
       '    </div>',
       '    <div class="site-footer-row">',
-      ...RECHTLICHES.map(([ziel, k, t]) => `        <a href="${p}${ziel}"${i18n(k)}>${t}</a>`),
+      ...RECHTLICHES.map(([ziel, k, t]) => `        <a href="${link(ziel)}"${i18n(k)}>${t}</a>`),
       '    </div>',
     ];
     if (!schalter.has('ohne-social')) {
@@ -198,6 +222,7 @@ const SONGS = MUSIK.map((s, i) => ({ ...s, _i: i })).sort((a, b) => b.datum.loca
 const STARTSEITE_GROSS = 2, STARTSEITE_KLEIN = 4;           // so viele Songs zeigt die Startseite
 const ANZAHL = { spiele: 3, tools: 1 };                     // Zahlen in "Ueber uns" (Musik zaehlt das Skript)
 const STAND_MUSIK = '2026-11-27';                          // letzte Aenderung an den Musik-Vorlagen
+const STAND_DEUTSCH = '2026-11-27';                        // seit diesem Tag gibt es die deutschen Fassungen
 
 const MONATE = {
   de: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
@@ -293,13 +318,13 @@ function uebersicht() {
 
 // Musikbereich und Zahlen der Startseite
 Object.assign(BAUSTEINE, {
-  'musik-startseite'() {
+  'musik-startseite'({ p }) {   // Links zu music/ gelten auf / und /de/ gleichermassen
     const gross = SONGS.slice(0, STARTSEITE_GROSS), klein = SONGS.slice(STARTSEITE_GROSS, STARTSEITE_GROSS + STARTSEITE_KLEIN);
     const z = ['<!-- Neueste Releases -->', '<div class="music-featured">'];
     gross.forEach((s, i) => z.push(
       `    <a class="music-card-featured glass" href="music/${s.slug}/">`,
       '        <div class="music-cover">',
-      `            <img src="images/${s.slug}.jpg" alt="${html(s.titel)}" width="600" height="600" loading="lazy">`,
+      `            <img src="${p}images/${s.slug}.jpg" alt="${html(s.titel)}" width="600" height="600" loading="lazy">`,
       '            <div class="music-cover-play">&#9654;</div>',
       '        </div>',
       '        <div class="music-info">',
@@ -314,7 +339,7 @@ Object.assign(BAUSTEINE, {
     z.push('</div>', '', '<!-- Weitere Releases -->', '<h3 class="music-grid-heading" data-i18n="music.more">More Releases</h3>', '<div class="music-grid">');
     for (const s of klein) z.push(
       `    <a class="music-card-compact glass" href="music/${s.slug}/">`,
-      `        <img src="images/thumbs/${s.slug}.jpg" alt="${html(s.titel)}" class="music-thumb" width="200" height="200" loading="lazy">`,
+      `        <img src="${p}images/thumbs/${s.slug}.jpg" alt="${html(s.titel)}" class="music-thumb" width="200" height="200" loading="lazy">`,
       '        <div class="music-card-text">',
       `            <h4>${html(s.titel)}</h4>`,
       `            <p data-i18n="m.${s.slug}.genre">${html(s.genre.en)}</p>`,
@@ -364,8 +389,9 @@ function sitemap() {
       SONGS.forEach((s, i) => eintraege.push([`music/${s.slug}/`, max(STAND_MUSIK, s.datum), i < 3 ? '0.8' : '0.7']));
     } else eintraege.push([p, p === '' ? max(stand, neuester) : stand, prio]);
   }
+  const mitDe = eintraege.flatMap(e => (hatDeutsch(e[0]) ? [e, ['de/' + e[0], max(e[1], STAND_DEUTSCH), e[2]]] : [e]));
   return ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...eintraege.flatMap(([p, d, pr]) => ['    <url>', `        <loc>https://veriatax.com/${p}</loc>`, `        <lastmod>${d}</lastmod>`, `        <priority>${pr}</priority>`, '    </url>']),
+    ...mitDe.flatMap(([p, d, pr]) => ['    <url>', `        <loc>https://veriatax.com/${p}</loc>`, `        <lastmod>${d}</lastmod>`, `        <priority>${pr}</priority>`, '    </url>']),
     '</urlset>', ''].join('\n');
 }
 
@@ -380,6 +406,7 @@ function pfadZurWurzel(datei) {
 function dateien(dir = ROOT, liste = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (e.name.startsWith('.') || e.name.startsWith('_') || e.name === 'node_modules') continue;
+    if (dir === ROOT && e.name === 'de') continue;            // /de/ wird ganz aus den englischen Seiten erzeugt
     const voll = path.join(dir, e.name);
     if (e.isDirectory()) dateien(voll, liste);
     else if (/\.(html|css|js)$/.test(e.name)) liste.push(voll);
@@ -390,20 +417,197 @@ function dateien(dir = ROOT, liste = []) {
 const MARKE = /^([ \t]*)(<!--|\/\*) gemeinsam:([a-z-]+)((?: [a-z-]+)*) (-->|\*\/)\n([\s\S]*?)^([ \t]*)(<!--|\/\*) \/gemeinsam:\3 (-->|\*\/)$/gm;
 let bausteine = 0;
 
-function bausteineEinsetzen(text, datei) {
+// Seiten mit deutscher Fassung unter /de/ (Pfade ohne index.html). Rechtliches und 404 bleiben
+// eine Seite mit Umschalter, weil dort beide Sprachen schon im HTML stehen.
+const DEUTSCH = ['', 'games/flame-leap-lion/', 'games/mindforge/', 'tools/meter-scout/', 'music/', ...SONGS.map(s => `music/${s.slug}/`)];
+const hatDeutsch = z => DEUTSCH.includes(z.replace(/#.*$/, ''));
+
+// Titel und Beschreibungen der deutschen Fassungen (Songs: aus musik.json)
+const META_DE = {
+  '': {
+    title: 'Veriatax Interactive – Spiele · Musik · Tools',
+    description: 'Veriatax Interactive entwickelt Handyspiele, produziert elektronische Musik und baut datenschutzfreundliche Tools. Entdecke Flame Leap Lion, MindForge und unsere Musik.',
+    ogTitle: 'Veriatax Interactive – Spiele · Musik · Tools',
+    ogDescription: 'Unabhängiges Studio aus Deutschland: Handyspiele, elektronische Musik und datenschutzfreundliche Tools.',
+  },
+  'games/flame-leap-lion/': {
+    title: 'Flame Leap Lion: Circus Run – kostenloses Ein-Tipp-Arcade-Spiel',
+    description: 'Tippe, damit dein Zirkuslöwe durch lodernde Feuerringe springt. Kostenloses Ein-Tipp-Arcade-Spiel für Android mit sechs Charakteren, drei Schwierigkeitsgraden, weltweiten Bestenlisten, täglichen Herausforderungen, Power-Ups und Boss-Ringen.',
+    ogTitle: 'Flame Leap Lion: Circus Run – kostenloses Ein-Tipp-Arcade-Spiel',
+    ogDescription: 'Tippe und spring durch lodernde Feuerringe. Sechs Charaktere, weltweite Bestenlisten, tägliche Herausforderungen, Power-Ups und Boss-Ringe – kostenlos bei Google Play.',
+  },
+  'games/mindforge/': {
+    title: 'MindForge – Sudoku, Mathe-Rätsel & Kreuzworträtsel für Android',
+    description: 'MindForge – drei Rätselarten in einer Android-App: Sudoku, Mathe-Rätsel und Kreuzworträtsel. Mit drei Tagesrätseln, 16 Designs, Zen-Modus, Erfolgen und Google-Play-Bestenlisten.',
+    ogTitle: 'MindForge – Sudoku, Mathe-Rätsel & Kreuzworträtsel',
+    ogDescription: 'Drei Rätselarten in einer App – Sudoku, Mathe-Rätsel und Kreuzworträtsel – mit Tagesrätseln, 16 Designs, Erfolgen und Bestenlisten.',
+  },
+  'tools/meter-scout/': {
+    title: 'Meter Scout – Zählerstände & Abschlag-Check für Android',
+    description: 'Meter Scout erfasst deine Zählerstände für Strom, Gas, Wasser und Wärme und schätzt, ob dein Abschlag für die Jahresabrechnung reicht. Offline, ohne Konto, ohne Werbung.',
+    ogTitle: 'Meter Scout – Zählerstände & Abschlag-Check',
+    ogDescription: 'Zählerstände erfassen und sehen, ob dein Abschlag reicht. Offline, ohne Konto, ohne Werbung.',
+  },
+  'music/': {
+    title: 'Musik – Veriatax Interactive',
+    description: 'Alle Musikveröffentlichungen von Veriatax Interactive: elektronische Singles von Tropical House und Melodic Chill bis Synthwave und Neon-EDM.',
+    ogTitle: 'Musik – Veriatax Interactive',
+    ogDescription: 'Alle Musikveröffentlichungen von Veriatax Interactive: elektronische Singles von Tropical House und Melodic Chill bis Synthwave und Neon-EDM.',
+  },
+};
+for (const s of SONGS) META_DE[`music/${s.slug}/`] = {
+  title: `${s.titel} – ${s.titelZusatz} | Veriatax`, description: s.text.de,
+  ogTitle: `${s.titel} – Veriatax Interactive`, ogDescription: s.text.de, genre: s.genre.de,
+};
+
+function seitenpfad(datei) {          // Adresse einer Datei relativ zur Wurzel, ohne de/ und index.html
+  let r = path.relative(ROOT, datei).split(path.sep).join('/');
+  if (r.startsWith('de/')) r = r.slice(3);
+  return r.replace(/(^|\/)index\.html$/, '$1');
+}
+
+function bausteineEinsetzen(text, datei, lang = 'en') {
   const p = pfadZurWurzel(datei);
+  const pfad = seitenpfad(datei);
+  const link = z => (lang === 'de' && hatDeutsch(z) ? `${p}de/${z}` : p + z);
   const neu = text.replace(MARKE, (ganz, einzug, auf, name, schalterText, zu, _innen, einzug2, auf2, zu2) => {
     const fn = BAUSTEINE[name];
     if (!fn) { fehler.push(`${path.relative(ROOT, datei)}: unbekannter Baustein "${name}"`); return ganz; }
     bausteine++;
     const schalter = new Set(schalterText.trim().split(/\s+/).filter(Boolean));
-    const zeilen = fn({ p, schalter }).map(l => (l ? einzug + l : l));
+    const zeilen = fn({ p, schalter, lang, pfad, link }).map(l => (l ? einzug + l : l));
     return `${einzug}${auf} gemeinsam:${name}${schalterText} ${zu}\n${zeilen.join('\n')}\n${einzug}${auf2} /gemeinsam:${name} ${zu2}`;
   });
   const offen = (neu.match(/gemeinsam:[a-z-]+/g) || []).length - 2 * ((neu.match(/\/gemeinsam:[a-z-]+/g) || []).length);
   if (offen !== 0) fehler.push(`${path.relative(ROOT, datei)}: Markierung ohne Gegenstueck`);
   if (/\/gemeinsam:[a-z-]+ (?!-->|\*\/)/.test(neu)) fehler.push(`${path.relative(ROOT, datei)}: Schlussmarkierung bitte ohne Schalter, z. B. <!-- /gemeinsam:fusszeile -->`);
+  if (DEUTSCH.includes(pfad) && !neu.includes('gemeinsam:sprache')) fehler.push(`${path.relative(ROOT, datei)}: Baustein "sprache" fehlt`);
   return neu;
+}
+
+// ------------------------------------------------------------- deutsche Fassung
+// Aus der fertigen englischen Seite entsteht die deutsche: Texte aus dem Woerterbuch der Seite
+// stehen direkt im HTML (fuer Suchmaschinen und ohne JavaScript), Links zeigen auf /de/,
+// Bilder und Video in der deutschen Fassung.
+
+const htmlAttr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+function klammerEnde(text, start) {   // Index der schliessenden } zu text[start] === '{', Zeichenketten beachtet
+  let tiefe = 0, str = null;
+  for (let i = start; i < text.length; i++) {
+    const c = text[i];
+    if (str) { if (c === '\\') i++; else if (c === str) str = null; continue; }
+    if (c === '"' || c === "'" || c === '`') str = c;
+    else if (c === '{') tiefe++;
+    else if (c === '}' && --tiefe === 0) return i;
+  }
+  return -1;
+}
+function objektCode(text, name) {
+  const m = new RegExp(`const ${name} = \\{`).exec(text);
+  if (!m) return null;
+  const ende = klammerEnde(text, m.index + m[0].length - 1);
+  return text.slice(m.index, ende + 1) + ';';
+}
+function woerterbuch(text, i18nJs) {
+  if (text.includes('js/i18n.js')) return new Function(`${i18nJs}\nreturn translations;`)().de;
+  const common = objektCode(text, 'COMMON_TRANS') || '';
+  const name = /const pageTrans = \{/.test(text) ? 'pageTrans' : 'navTrans';
+  return new Function(`${common}\n${objektCode(text, name)}\nreturn ${name};`)().de;
+}
+
+// Teile ausserhalb von <script> und <style> bearbeiten
+function ohneSkripte(text, fn) {
+  return text.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>)/).map((t, i) => (i % 2 ? t : fn(t))).join('');
+}
+function attr(tag, name, wert) {
+  const re = new RegExp(`(\\s${name}=")[^"]*(")`);
+  return re.test(tag) ? tag.replace(re, `$1${htmlAttr(wert)}$2`) : tag.replace(/\s*\/?>$/, m => ` ${name}="${htmlAttr(wert)}"${m}`);
+}
+const holeAttr = (tag, name) => { const m = new RegExp(`\\s${name}="([^"]*)"`).exec(tag); return m ? m[1] : null; };
+
+function texteEinsetzen(text, d) {   // Inhalt jedes Elements mit data-i18n durch den deutschen Text ersetzen
+  const re = /<([a-zA-Z][a-zA-Z0-9]*)\b[^>]*\sdata-i18n="([^"]+)"[^>]*>/g;
+  let aus = '', pos = 0, m;
+  while ((m = re.exec(text))) {
+    const [start, tagName, key] = m;
+    const innenAb = m.index + start.length;
+    // passendes Ende suchen (gleiche Tags zaehlen)
+    const tagRe = new RegExp(`<(/?)${tagName}\\b[^>]*>`, 'gi');
+    tagRe.lastIndex = innenAb;
+    let tiefe = 1, t, ende = -1;
+    while ((t = tagRe.exec(text))) { tiefe += t[1] ? -1 : 1; if (!tiefe) { ende = t.index; break; } }
+    if (ende < 0) { fehler.push(`deutsche Fassung: </${tagName}> fehlt nach data-i18n="${key}"`); break; }
+    if (d[key] === undefined || d[key] === '') continue;
+    aus += text.slice(pos, innenAb) + html(d[key]);
+    pos = ende; re.lastIndex = ende;
+  }
+  return aus + text.slice(pos);
+}
+
+function deutscheFassung(enText, enDatei, deDatei, i18nJs) {
+  const pfad = seitenpfad(enDatei);
+  const meta = META_DE[pfad];
+  if (!meta) { fehler.push(`deutsche Fassung: META_DE fuer "${pfad}" fehlt`); return enText; }
+  const d = woerterbuch(enText, i18nJs);
+  const enDir = path.posix.dirname('/' + path.relative(ROOT, enDatei).split(path.sep).join('/'));
+  const deDir = path.posix.dirname('/' + path.relative(ROOT, deDatei).split(path.sep).join('/'));
+  // 1. Bausteine leeren (werden fuer /de/ neu geschrieben)
+  let t = enText.replace(MARKE, (g, einzug, auf, name, sch, zu, _i, e2, auf2, zu2) => `${einzug}${auf} gemeinsam:${name}${sch} ${zu}\n${e2}${auf2} /gemeinsam:${name} ${zu2}`);
+  // 2. relative Adressen fuer den neuen Ort umrechnen; Seiten mit deutscher Fassung -> /de/
+  const umrechnen = u => {
+    if (!u || /^([a-z]+:|\/|#)/i.test(u)) return u;
+    const ziel = path.posix.normalize(path.posix.join(enDir, u.replace(/[?#].*$/, '')));
+    const rest = u.slice(u.replace(/[?#].*$/, '').length);
+    let z = ziel.replace(/^\//, '') + (u.replace(/[?#].*$/, '').endsWith('/') && !ziel.endsWith('/') ? '/' : '');
+    if (z === '.') z = '';
+    const neuZiel = hatDeutsch(z) ? `/de/${z}` : `/${z}`;
+    let r = path.posix.relative(deDir, neuZiel) || '.';
+    if (neuZiel.endsWith('/') && r !== '.') r += '/';
+    if (r === '.') r = './';
+    return r + rest;
+  };
+  t = ohneSkripte(t, teil => teil.replace(/(\s(?:href|src|poster|data-src-en|data-src-de|data-poster-en|data-poster-de)=")([^"]*)(")/g,
+    (g, a, u, z) => a + umrechnen(u) + z).replace(/(\ssrcset=")([^"]*)(")/g, (g, a, s, z) =>
+    a + s.split(',').map(x => { const [u, w] = x.trim().split(/\s+/); return umrechnen(u) + (w ? ' ' + w : ''); }).join(', ') + z))
+    .replace(/(<script\b[^>]*\ssrc=")([^"]*)(")/g, (g, a, u, z) => a + umrechnen(u) + z);     // externe Skripte
+  // 3. Sprache, Titel, Beschreibungen, Adresse
+  const enUrl = `https://veriatax.com/${pfad}`, deUrl = `https://veriatax.com/de/${pfad}`;
+  t = t.replace(/<html lang="en">/, '<html lang="de">')
+    .replace(/<title>[^<]*<\/title>/, `<title>${html(meta.title)}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*(")/, `$1${htmlAttr(meta.description)}$2`)
+    .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${htmlAttr(meta.ogTitle)}$2`)
+    .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${htmlAttr(meta.ogDescription)}$2`)
+    .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${htmlAttr(meta.ogTitle)}$2`)
+    .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${htmlAttr(meta.ogDescription)}$2`)
+    .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${deUrl}$2`)
+    .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${deUrl}$2`);
+  // strukturierte Daten: Adresse, Beschreibung und Sprache der deutschen Fassung
+  t = t.replace(/(<script type="application\/ld\+json">\s*)([\s\S]*?)(\s*<\/script>)/, (g, a, j, z) => {
+    const ld = JSON.parse(j);
+    if (ld.url === enUrl) ld.url = deUrl;
+    if (ld.description) ld.description = meta.description;
+    if (ld.inLanguage) ld.inLanguage = 'de';
+    if (meta.genre && ld.genre) ld.genre = meta.genre;
+    return a + JSON.stringify(ld, null, 2) + z;
+  });
+  // 4. Bausteine fuer /de/ schreiben
+  t = bausteineEinsetzen(t, deDatei, 'de');
+  // 5. Texte, Bilder und Video in der deutschen Fassung
+  t = ohneSkripte(t, teil => texteEinsetzen(teil, d)
+    .replace(/<img\b[^>]*\sdata-src-de="[^"]*"[^>]*>/g, tag => {
+      let n = attr(tag, 'src', holeAttr(tag, 'data-src-de'));
+      if (holeAttr(tag, 'data-alt-de') !== null) n = attr(n, 'alt', holeAttr(tag, 'data-alt-de'));
+      return n;
+    })
+    .replace(/<[a-z]+\b[^>]*\saria-label="[^"]*"[^>]*\sdata-alt-de="[^"]*"[^>]*>/g, tag => attr(tag, 'aria-label', holeAttr(tag, 'data-alt-de')))
+    .replace(/(<video\b[^>]*>)([\s\S]*?<\/video>)/g, (g, v, rest) => {
+      const src = holeAttr(v, 'data-src-de'), poster = holeAttr(v, 'data-poster-de');
+      if (poster) v = attr(v, 'poster', poster);
+      if (src) rest = rest.replace(/(<source\b[^>]*\ssrc=")[^"]*(")/, `$1${src}$2`);
+      return v + rest;
+    }));
+  return t;
 }
 
 // Ergebnis je Datei: erzeugte Seiten ganz aus Vorlagen, alle anderen nur ihre Bausteine
@@ -421,7 +625,18 @@ if (!fehler.length) {
     const alt = fs.readFileSync(datei, 'utf8');
     if (alt.includes('gemeinsam:')) ergebnis.set(datei, bausteineEinsetzen(alt, datei));
   }
+  // deutsche Fassungen unter /de/
+  const i18nDatei = path.join(ROOT, 'js', 'i18n.js');
+  const i18nJs = ergebnis.get(i18nDatei) || fs.readFileSync(i18nDatei, 'utf8');
+  for (const z of DEUTSCH) {
+    const en = path.join(ROOT, ...z.split('/').filter(Boolean), 'index.html');
+    const de = path.join(ROOT, 'de', ...z.split('/').filter(Boolean), 'index.html');
+    const enText = ergebnis.get(en) || fs.readFileSync(en, 'utf8');
+    ergebnis.set(de, deutscheFassung(enText, en, de, i18nJs));
+  }
 }
+
+if (fehler.length) { console.error(fehler.join('\n')); console.error('Nichts geschrieben.'); process.exit(1); }
 
 let geaendert = 0;
 for (const [datei, neu] of ergebnis) {
