@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veriatax Interactive – Spiele · Musik · Tools</title>
+    <meta name="description" content="Veriatax Interactive entwickelt Handyspiele, produziert elektronische Musik und baut datenschutzfreundliche Tools. Entdecke Flame Leap Lion, MindForge und unsere Musik.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Veriatax Interactive – Spiele · Musik · Tools">
+    <meta property="og:description" content="Unabhängiges Studio aus Deutschland: Handyspiele, elektronische Musik und datenschutzfreundliche Tools.">
+    <meta property="og:image" content="https://veriatax.com/images/hero-banner.jpg">
+    <meta property="og:url" content="https://veriatax.com/de/">
+    <meta property="og:site_name" content="Veriatax Interactive">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Veriatax Interactive – Spiele · Musik · Tools">
+    <meta name="twitter:description" content="Unabhängiges Studio aus Deutschland: Handyspiele, elektronische Musik und datenschutzfreundliche Tools.">
+    <meta name="twitter:image" content="https://veriatax.com/images/hero-banner.jpg">
+
+    <!-- Theme -->
+    <meta name="theme-color" content="#070a12">
+    <link rel="canonical" href="https://veriatax.com/de/">
+    <!-- gemeinsam:sprache -->
+    <link rel="alternate" hreflang="en" href="https://veriatax.com/">
+    <link rel="alternate" hreflang="de" href="https://veriatax.com/de/">
+    <link rel="alternate" hreflang="x-default" href="https://veriatax.com/">
+    <script>
+    (function () {
+        var seite = 'de', andere = '/', wahl = null;
+        try { wahl = localStorage.getItem('veriatax-lang'); } catch (e) {}
+        var browserDe = (navigator.language || '').toLowerCase().indexOf('de') === 0;
+        if (seite === 'en' ? (wahl === 'de' || (!wahl && browserDe)) : wahl === 'en') location.replace(andere + location.hash);
+        window.spracheWechseln = function () {
+            try { localStorage.setItem('veriatax-lang', seite === 'en' ? 'de' : 'en'); } catch (e) {}
+            location.href = andere + location.hash;
+        };
+    })();
+    </script>
+    <!-- /gemeinsam:sprache -->
+
+    <!-- gemeinsam:schriften-vorladen -->
+    <link rel="preload" href="../fonts/exo-2-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/rajdhani-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- /gemeinsam:schriften-vorladen -->
+    <link rel="stylesheet" href="../css/style.css?v=20261129a">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Veriatax Interactive",
+  "url": "https://veriatax.com/de/",
+  "logo": "https://veriatax.com/images/logo.png",
+  "image": "https://veriatax.com/images/hero-banner.jpg",
+  "description": "Veriatax Interactive entwickelt Handyspiele, produziert elektronische Musik und baut datenschutzfreundliche Tools. Entdecke Flame Leap Lion, MindForge und unsere Musik.",
+  "foundingLocation": {
+    "@type": "Country",
+    "name": "Germany"
+  },
+  "founder": {
+    "@type": "Person",
+    "name": "Sven Martin Laschke"
+  },
+  "email": "contact@veriatax.com",
+  "sameAs": [
+    "https://open.spotify.com/artist/7hwHYyhlmqEi4v1PnidxcT",
+    "https://music.apple.com/de/artist/veriatax-interactive/1875692825",
+    "https://music.amazon.de/artists/B0GMD7WFGG",
+    "https://www.instagram.com/veriataxinteractive/",
+    "https://youtube.com/@veriataxinteractive"
+  ]
+}
+    </script>
+</head>
+<body>
+
+    <!-- Ambient Background -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Floating Glass Shapes -->
+    <div class="bg-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <!-- Grid Overlay -->
+    <div class="grid-overlay"></div>
+
+    <!-- Navigation -->
+    <a href="#main" class="skip-link" data-i18n="skip">Zum Inhalt springen</a>
+    <!-- gemeinsam:navigation startseite -->
+    <header class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="logo" onclick="scrollToTop(event)">
+                <img src="../images/logo-120.webp" alt="Veriatax Interactive" class="logo-img" width="38" height="38">
+                <span class="logo-text">VERIATAX</span>
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="#" class="nav-link" onclick="scrollToTop(event)" data-i18n="nav.home">Startseite</a>
+                <a href="#games" class="nav-link" data-i18n="nav.games">Spiele</a>
+                <a href="#music" class="nav-link" data-i18n="nav.music">Musik</a>
+                <a href="#tools" class="nav-link">Tools</a>
+                <a href="#about" class="nav-link" data-i18n="nav.about">Über uns</a>
+                <button class="lang-toggle" id="langToggle" onclick="toggleLang()" title="Sprache / Language">EN</button>
+            </nav>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+    <!-- /gemeinsam:navigation -->
+
+    <main id="main" tabindex="-1">
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge glass-subtle" data-i18n="hero.badge">Unabhängiges Studio · Deutschland</div>
+            <h1 class="hero-title">
+                Veriatax
+                <span class="hero-title-accent">Interactive</span>
+            </h1>
+            <p class="hero-tagline" data-i18n="hero.tagline">Spiele · Musik · Tools</p>
+            <p class="hero-description" data-i18n="hero.desc">Mobile Spiele entwickeln, elektronische Musik produzieren und datenschutzfreundliche Tools bauen — alles aus einem Ein-Mann-Indie-Studio in Deutschland.</p>
+            <div class="hero-cta">
+                <a href="#games" class="btn btn-primary" data-i18n="hero.cta1">Spiele entdecken</a>
+                <a href="#music" class="btn btn-ghost" data-i18n="hero.cta2">Jetzt hören</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <picture>
+                <source type="image/webp" srcset="../images/hero-banner-560.webp 560w, ../images/hero-banner-800.webp 800w, ../images/hero-banner-1120.webp 1120w" sizes="(max-width: 900px) 100vw, 560px">
+                <img src="../images/hero-banner.jpg" alt="Veriatax Interactive — Games, Music, Tools" class="hero-banner-img" width="1120" height="747" fetchpriority="high">
+            </picture>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section class="section" id="games">
+        <div class="section-inner">
+            <div class="section-header">
+                <span class="section-badge">01</span>
+                <h2 class="section-title" data-i18n="games.title">Spiele</h2>
+                <p class="section-subtitle" data-i18n="games.subtitle">Mobile Arcade- &amp; Puzzle-Erlebnisse auf Google Play</p>
+            </div>
+            <div class="game-grid">
+                <a class="game-card glass" href="games/flame-leap-lion/">
+                    <div class="game-card-top">
+                        <div class="game-icon">🦁</div>
+                        <span class="game-status live" data-i18n="status.live">Live</span>
+                    </div>
+                    <h3 class="game-title">Flame Leap Lion: Circus Run</h3>
+                    <p class="game-genre" data-i18n="fll.genre">Ein-Tipp-Arcade-Spiel</p>
+                    <p class="game-desc" data-i18n="fll.desc">Steuere einen flammenden Löwen durch Feuerringe in diesem rasanten Arcade-Geschicklichkeitsspiel. Timing, Combos und Highscores — einfach zu lernen, schwer zu meistern.</p>
+                    <div class="game-tags">
+                        <span class="tag">Arcade</span>
+                        <span class="tag">Free to Play</span>
+                        <span class="tag">Android</span>
+                    </div>
+                    <div class="game-cta" data-i18n="fll.cta">Jetzt auf Google Play →</div>
+                </a>
+
+                <a class="game-card glass" href="games/mindforge/">
+                    <div class="game-card-top">
+                        <div class="game-icon">🧠</div>
+                        <span class="game-status dev" data-i18n="status.dev">In Entw.</span>
+                    </div>
+                    <h3 class="game-title">MindForge</h3>
+                    <p class="game-genre" data-i18n="mf.genre">Rätselsammlung</p>
+                    <p class="game-desc" data-i18n="mf.desc">Drei Rätselarten in einer App — Sudoku, Mathe-Rätsel und Kreuzworträtsel — dazu tägliche Herausforderung, Erfolge und Google-Play-Bestenlisten.</p>
+                    <div class="game-tags">
+                        <span class="tag">Sudoku</span>
+                        <span class="tag" data-i18n="mf.tag2">Mathe-Rätsel</span>
+                        <span class="tag" data-i18n="mf.tag3">Kreuzworträtsel</span>
+                    </div>
+                    <div class="game-cta" data-i18n="mf.cta">Details ansehen →</div>
+                </a>
+
+                <div class="game-card glass">
+                    <div class="game-card-top">
+                        <div class="game-icon">💻</div>
+                        <span class="game-status planned" data-i18n="status.planned">Geplant</span>
+                    </div>
+                    <h3 class="game-title">Signal Breach</h3>
+                    <p class="game-genre" data-i18n="sb.genre">Hacker-Puzzlespiel</p>
+                    <p class="game-desc" data-i18n="sb.desc">Entschlüssle Signale, durchbrich Firewalls und decke eine digitale Verschwörung auf — ein Puzzleabenteuer im Hacker-Stil.</p>
+                    <div class="game-tags">
+                        <span class="tag">Puzzle</span>
+                        <span class="tag">Hacker</span>
+                        <span class="tag">Story</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Music Section -->
+    <section class="section section-alt" id="music">
+        <div class="section-inner">
+            <div class="section-header">
+                <span class="section-badge">02</span>
+                <h2 class="section-title" data-i18n="music.title">Musik</h2>
+                <p class="section-subtitle" data-i18n="music.subtitle">Elektronische Musikveröffentlichungen — Tropical House, Melodic Chill, Synthwave &amp; Neon-EDM</p>
+            </div>
+
+            <!-- gemeinsam:musik-startseite -->
+            <!-- Neueste Releases -->
+            <div class="music-featured">
+                <a class="music-card-featured glass" href="music/what-never-fades/">
+                    <div class="music-cover">
+                        <img src="../images/what-never-fades.jpg" alt="What Never Fades" width="600" height="600" loading="lazy">
+                        <div class="music-cover-play">&#9654;</div>
+                    </div>
+                    <div class="music-info">
+                        <span class="music-label" data-i18n="music.latest">Neueste Veröffentlichung</span>
+                        <h3 class="music-title">What Never Fades</h3>
+                        <p class="music-genre" data-i18n="m.what-never-fades.genre">Cinematic Chill / Nachdenkliche Ballade</p>
+                        <p class="music-desc" data-i18n="m.what-never-fades.kurz">Eine nasse Bergstraße im ersten Licht, Scherben hinter dir, ein Kompass, der weiter nach vorn zeigt. Über das Loslassen dessen, was nie bleiben sollte.</p>
+                        <span class="music-platform" data-i18n="music.listen">Jetzt anhören →</span>
+                    </div>
+                </a>
+                <a class="music-card-featured glass" href="music/unshaken/">
+                    <div class="music-cover">
+                        <img src="../images/unshaken.jpg" alt="Unshaken" width="600" height="600" loading="lazy">
+                        <div class="music-cover-play">&#9654;</div>
+                    </div>
+                    <div class="music-info">
+                        <span class="music-label" data-i18n="music.previous">Vorherige Veröffentlichung</span>
+                        <h3 class="music-title">Unshaken</h3>
+                        <p class="music-genre" data-i18n="m.unshaken.genre">Anthemic EDM / Uplifting House</p>
+                        <p class="music-desc" data-i18n="m.unshaken.kurz">Allein auf der Brücke, den Blick zur Skyline, für niemanden aus dem Weg. Eine trotzige Hymne über das Vertrauen in die eigene Stimme.</p>
+                        <span class="music-platform" data-i18n="music.listen">Jetzt anhören →</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Weitere Releases -->
+            <h3 class="music-grid-heading" data-i18n="music.more">Weitere Releases</h3>
+            <div class="music-grid">
+                <a class="music-card-compact glass" href="music/riverside-light/">
+                    <img src="../images/thumbs/riverside-light.jpg" alt="Riverside Light" class="music-thumb" width="200" height="200" loading="lazy">
+                    <div class="music-card-text">
+                        <h4>Riverside Light</h4>
+                        <p data-i18n="m.riverside-light.genre">Summer House / Feel-Good EDM</p>
+                    </div>
+                    <span class="music-card-arrow">&rarr;</span>
+                </a>
+                <a class="music-card-compact glass" href="music/one-more-sunset/">
+                    <img src="../images/thumbs/one-more-sunset.jpg" alt="One More Sunset" class="music-thumb" width="200" height="200" loading="lazy">
+                    <div class="music-card-text">
+                        <h4>One More Sunset</h4>
+                        <p data-i18n="m.one-more-sunset.genre">Melodic Chill / Sunset-Ballade</p>
+                    </div>
+                    <span class="music-card-arrow">&rarr;</span>
+                </a>
+                <a class="music-card-compact glass" href="music/move-with-me/">
+                    <img src="../images/thumbs/move-with-me.jpg" alt="Move With Me" class="music-thumb" width="200" height="200" loading="lazy">
+                    <div class="music-card-text">
+                        <h4>Move With Me</h4>
+                        <p data-i18n="m.move-with-me.genre">Tropical House / Sunset Drive</p>
+                    </div>
+                    <span class="music-card-arrow">&rarr;</span>
+                </a>
+                <a class="music-card-compact glass" href="music/control-the-night/">
+                    <img src="../images/thumbs/control-the-night.jpg" alt="Control the Night" class="music-thumb" width="200" height="200" loading="lazy">
+                    <div class="music-card-text">
+                        <h4>Control the Night</h4>
+                        <p data-i18n="m.control-the-night.genre">Dark Synthwave / Night Drive</p>
+                    </div>
+                    <span class="music-card-arrow">&rarr;</span>
+                </a>
+            </div>
+            <div class="music-all">
+                <a href="music/" class="btn btn-ghost" data-i18n="music.all">Alle 12 Releases ansehen →</a>
+            </div>
+            <!-- /gemeinsam:musik-startseite -->
+
+            <div class="artist-follow">
+                <a href="https://open.spotify.com/artist/7hwHYyhlmqEi4v1PnidxcT" target="_blank" rel="noopener" class="btn-spotify">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                    <span data-i18n="music.follow">Auf Spotify folgen</span>
+                </a>
+                <a href="https://music.apple.com/de/artist/veriatax-interactive/1875692825" target="_blank" rel="noopener" class="btn-apple">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M23.997 6.124a9.23 9.23 0 00-.24-2.19c-.317-1.31-1.062-2.31-2.18-3.043a5.022 5.022 0 00-1.877-.726 10.496 10.496 0 00-1.564-.15c-.04-.003-.083-.01-.124-.013H5.988c-.152.01-.303.017-.455.026-.747.043-1.49.123-2.193.4-1.336.53-2.3 1.452-2.865 2.78-.192.448-.292.925-.363 1.408-.056.392-.088.785-.1 1.18 0 .032-.007.062-.01.093v12.223c.01.14.017.283.027.424.05.815.154 1.624.497 2.373.65 1.42 1.738 2.353 3.234 2.802.42.127.856.187 1.293.228.555.053 1.11.06 1.667.06h11.03a12.5 12.5 0 001.57-.1c.822-.106 1.596-.35 2.295-.81a5.046 5.046 0 001.88-2.207c.186-.42.293-.87.37-1.324.113-.675.138-1.358.137-2.04-.002-3.8 0-7.595-.003-11.393zm-6.423 3.99v5.712c0 .417-.058.827-.244 1.206-.29.59-.76.962-1.388 1.14-.35.1-.706.157-1.07.173-.95.045-1.773-.6-1.943-1.536-.142-.773.227-1.624 1.038-2.022.32-.16.664-.25 1.012-.313.375-.7.75-.13 1.124-.2.29-.55.437-.222.44-.517v-6.19c0-.14-.024-.283-.06-.417a.395.395 0 00-.42-.286c-.176.02-.35.056-.522.09l-3.36.68-2.394.485c-.176.036-.35.075-.526.11-.166.036-.34.077-.457.2-.13.14-.16.317-.16.5v8.244c0 .418-.058.827-.244 1.207-.29.59-.76.96-1.39 1.138-.35.1-.705.156-1.07.172-.95.045-1.774-.6-1.943-1.535-.142-.774.227-1.625 1.038-2.023.32-.16.664-.25 1.012-.313.375-.7.75-.13 1.124-.2.29-.55.437-.222.44-.517V6.42c0-.153.023-.303.077-.446a.653.653 0 01.46-.4c.185-.05.374-.087.563-.124l1.755-.355 2.395-.485 2.4-.486 2.043-.414c.156-.03.31-.064.466-.07.28-.1.53.17.583.446.014.077.02.155.02.233v5.31z"/></svg>
+                    <span data-i18n="music.apple">Auf Apple Music folgen</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section class="section" id="tools">
+        <div class="section-inner">
+            <div class="section-header">
+                <span class="section-badge">03</span>
+                <h2 class="section-title" data-i18n="tools.title">Tools</h2>
+                <p class="section-subtitle" data-i18n="tools.subtitle">Nützliche Apps — ohne Tracking, ohne Werbung</p>
+            </div>
+            <div class="game-grid">
+                <a class="game-card glass" href="tools/meter-scout/">
+                    <div class="game-card-top">
+                        <div class="game-icon">⚡</div>
+                        <span class="game-status dev" data-i18n="status.dev">In Entw.</span>
+                    </div>
+                    <h3 class="game-title">Meter Scout</h3>
+                    <p class="game-genre" data-i18n="ms.genre">Zählerstände &amp; Abschlag-Check</p>
+                    <p class="game-desc" data-i18n="ms.desc">Zählerstände für Strom, Gas, Wasser und Wärme erfassen und sehen, ob dein Abschlag bis zur Jahresabrechnung reicht. Offline, ohne Konto und ohne Werbung.</p>
+                    <div class="game-tags">
+                        <span class="tag" data-i18n="ms.tag1">Abschlag-Check</span>
+                        <span class="tag">Offline</span>
+                        <span class="tag">Android</span>
+                    </div>
+                    <div class="game-cta" data-i18n="ms.cta">Details ansehen →</div>
+                </a>
+                <div class="game-card glass">
+                    <div class="game-card-top">
+                        <div class="game-icon">🔒</div>
+                        <span class="game-status planned" data-i18n="status.planned">Geplant</span>
+                    </div>
+                    <h3 class="game-title" data-i18n="tools.more">Weitere Tools</h3>
+                    <p class="game-desc" data-i18n="tools.desc">Weitere privatsphärefreundliche Apps und Web-Tools sind in Planung. Gleiches Prinzip wie bei Meter Scout: kein Tracking, keine Werbung, einfach nützliche Software.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section section-alt" id="about">
+        <div class="section-inner">
+            <div class="section-header">
+                <span class="section-badge">04</span>
+                <h2 class="section-title" data-i18n="about.title">Über uns</h2>
+                <p class="section-subtitle" data-i18n="about.subtitle">Das Studio hinter den Pixeln und Beats</p>
+            </div>
+            <div class="about-layout">
+                <div class="about-text glass">
+                    <div class="about-logo-badge">
+                        <img src="../images/logo.png" alt="Veriatax Interactive" class="about-logo-img">
+                    </div>
+                    <h3 data-i18n="about.heading">Eine Person. Viele Leidenschaften.</h3>
+                    <p><span data-i18n="about.p1">Veriatax Interactive ist ein unabhängiges Kreativstudio aus Deutschland, gegründet von Sven Laschke. Was als Spieleentwicklungsprojekt begann, ist zu einer Marke gewachsen, die mobile Spiele, elektronische Musikproduktion und Software-Tools umfasst.</span></p>
+                    <p data-i18n="about.p2">Jedes Spiel, jeder Track und jedes Tool wird mit Liebe zum Detail und echter Leidenschaft für das Bauen erschaffen. Kein Firmengremium — direkte Erlebnisse vom Schöpfer zum Nutzer.</p>
+                    <div class="about-stack">
+                        <span class="stack-label" data-i18n="about.built">Gebaut mit</span>
+                        <div class="stack-marquee">
+                            <div class="stack-track">
+                                <span>React</span>
+                                <span>Capacitor</span>
+                                <span>JavaScript</span>
+                                <span>Firebase</span>
+                                <span>AdMob</span>
+                                <span>FL Studio</span>
+                                <span>HTML/CSS</span>
+                                <span>React</span>
+                                <span>Capacitor</span>
+                                <span>JavaScript</span>
+                                <span>Firebase</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-stats">
+                    <!-- gemeinsam:zahlen -->
+                    <div class="stat-card glass">
+                        <div class="stat-value" data-target="3">3</div>
+                        <div class="stat-label" data-i18n="stat.games">Spiele</div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-value" data-target="12">12</div>
+                        <div class="stat-label" data-i18n="stat.music">Musik-Releases</div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-value">1</div>
+                        <div class="stat-label" data-i18n="stat.tools">Tool</div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-value">∞</div>
+                        <div class="stat-label" data-i18n="stat.ideas">Ideen in der Warteschlange</div>
+                    </div>
+                    <!-- /gemeinsam:zahlen -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="../images/logo-120.webp" alt="Veriatax Interactive" class="footer-logo-img" width="32" height="32">
+                    <span>VERIATAX INTERACTIVE</span>
+                </div>
+                <p class="footer-tagline" data-i18n="footer.tagline">Spiele · Musik · Tools — Made in Germany</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4 data-i18n="footer.explore">Entdecken</h4>
+                    <a href="#games" data-i18n="nav.games">Spiele</a>
+                    <a href="#music" data-i18n="nav.music">Musik</a>
+                    <a href="#tools">Tools</a>
+                    <a href="#about" data-i18n="nav.about">Über uns</a>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer.legal">Rechtliches</h4>
+                    <a href="../privacy/" data-i18n="footer.privacy">Datenschutz</a>
+                    <a href="../impressum/">Impressum</a>
+                    <a href="../licenses/" data-i18n="footer.licenses">Open-Source-Lizenzen</a>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer.contact">Kontakt &amp; Social</h4>
+                    <a href="mailto:contact@veriatax.com">contact@veriatax.com</a>
+                    <a href="https://www.instagram.com/veriataxinteractive/" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://youtube.com/@veriataxinteractive" target="_blank" rel="noopener">YouTube</a>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer.listen">Anhören</h4>
+                    <a href="https://open.spotify.com/artist/7hwHYyhlmqEi4v1PnidxcT" target="_blank" rel="noopener">Spotify</a>
+                    <a href="https://music.apple.com/de/artist/veriatax-interactive/1875692825" target="_blank" rel="noopener">Apple Music</a>
+                    <a href="https://music.amazon.de/artists/B0GMD7WFGG" target="_blank" rel="noopener">Amazon Music</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Veriatax Interactive. <span data-i18n="footer.rights">Alle Rechte vorbehalten.</span></p>
+                <p style="font-size:11px;color:rgba(238,242,247,0.5);margin-top:6px">🔒 <span data-i18n="footer.notrack">Es werden keine Tracking- oder Werbe-Cookies verwendet.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/i18n.js?v=20261129a"></script>
+    <script src="../js/script.js?v=20261129a"></script>
+<!-- gemeinsam:statistik -->
+<script data-goatcounter="https://veriatax.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<!-- /gemeinsam:statistik -->
+</body>
+</html>

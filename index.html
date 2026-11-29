@@ -28,12 +28,29 @@
     <!-- Theme -->
     <meta name="theme-color" content="#070a12">
     <link rel="canonical" href="https://veriatax.com/">
+    <!-- gemeinsam:sprache -->
+    <link rel="alternate" hreflang="en" href="https://veriatax.com/">
+    <link rel="alternate" hreflang="de" href="https://veriatax.com/de/">
+    <link rel="alternate" hreflang="x-default" href="https://veriatax.com/">
+    <script>
+    (function () {
+        var seite = 'en', andere = '/de/', wahl = null;
+        try { wahl = localStorage.getItem('veriatax-lang'); } catch (e) {}
+        var browserDe = (navigator.language || '').toLowerCase().indexOf('de') === 0;
+        if (seite === 'en' ? (wahl === 'de' || (!wahl && browserDe)) : wahl === 'en') location.replace(andere + location.hash);
+        window.spracheWechseln = function () {
+            try { localStorage.setItem('veriatax-lang', seite === 'en' ? 'de' : 'en'); } catch (e) {}
+            location.href = andere + location.hash;
+        };
+    })();
+    </script>
+    <!-- /gemeinsam:sprache -->
 
     <!-- gemeinsam:schriften-vorladen -->
     <link rel="preload" href="fonts/exo-2-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/rajdhani-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <!-- /gemeinsam:schriften-vorladen -->
-    <link rel="stylesheet" href="css/style.css?v=20261127d">
+    <link rel="stylesheet" href="css/style.css?v=20261129a">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -426,8 +443,8 @@
         </div>
     </footer>
 
-    <script src="js/i18n.js?v=20261127d"></script>
-    <script src="js/script.js?v=20261127d"></script>
+    <script src="js/i18n.js?v=20261129a"></script>
+    <script src="js/script.js?v=20261129a"></script>
 <!-- gemeinsam:statistik -->
 <script data-goatcounter="https://veriatax.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>

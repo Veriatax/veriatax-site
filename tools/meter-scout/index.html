@@ -19,6 +19,23 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#070a12">
     <link rel="canonical" href="https://veriatax.com/tools/meter-scout/">
+    <!-- gemeinsam:sprache -->
+    <link rel="alternate" hreflang="en" href="https://veriatax.com/tools/meter-scout/">
+    <link rel="alternate" hreflang="de" href="https://veriatax.com/de/tools/meter-scout/">
+    <link rel="alternate" hreflang="x-default" href="https://veriatax.com/tools/meter-scout/">
+    <script>
+    (function () {
+        var seite = 'en', andere = '/de/tools/meter-scout/', wahl = null;
+        try { wahl = localStorage.getItem('veriatax-lang'); } catch (e) {}
+        var browserDe = (navigator.language || '').toLowerCase().indexOf('de') === 0;
+        if (seite === 'en' ? (wahl === 'de' || (!wahl && browserDe)) : wahl === 'en') location.replace(andere + location.hash);
+        window.spracheWechseln = function () {
+            try { localStorage.setItem('veriatax-lang', seite === 'en' ? 'de' : 'en'); } catch (e) {}
+            location.href = andere + location.hash;
+        };
+    })();
+    </script>
+    <!-- /gemeinsam:sprache -->
 
     <!-- gemeinsam:schriften-vorladen -->
     <link rel="preload" href="../../fonts/exo-2-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -586,17 +603,12 @@ const pageTrans = {
 };
 let currentLang = 'en';
 function initLang() {
-    try {
-        const s = localStorage.getItem('veriatax-lang');
-        if (s === 'de' || s === 'en') currentLang = s;
-        else currentLang = (navigator.language || '').startsWith('de') ? 'de' : 'en';
-    } catch(e) { currentLang = 'en'; }
+    // Die Sprache gibt die Seite vor: / ist Englisch, /de/ ist Deutsch
+    currentLang = document.documentElement.lang === 'de' ? 'de' : 'en';
     applyLang(currentLang);
 }
 function toggleLang() {
-    currentLang = currentLang === 'en' ? 'de' : 'en';
-    applyLang(currentLang);
-    try { localStorage.setItem('veriatax-lang', currentLang); } catch(e) {}
+    window.spracheWechseln();   // zur anderen Sprachfassung, die Wahl wird gespeichert
 }
 function applyLang(lang) {
     const d = pageTrans[lang]; if (!d) return;
