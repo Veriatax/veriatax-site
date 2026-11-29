@@ -199,7 +199,7 @@ const BAUSTEINE = {
   },
 
   statistik() {
-    return ['<script data-goatcounter="https://veriatax.goatcounter.com/count"', '        async src="//gc.zgo.at/count.js"></script>'];
+    return ['<script data-goatcounter="https://veriatax.goatcounter.com/count"', '        async src="https://gc.zgo.at/count.js"></script>'];
   },
 };
 
