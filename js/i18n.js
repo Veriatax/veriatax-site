@@ -14,7 +14,8 @@ const translations = {
         "hero.tagline": "Spiele · Musik · Tools",
         "hero.desc": "Mobile Spiele entwickeln, elektronische Musik produzieren und datenschutzfreundliche Tools bauen — alles aus einem Ein-Mann-Indie-Studio in Deutschland.",
         "hero.cta1": "Spiele entdecken",
-        "hero.cta2": "Jetzt hören",
+        "hero.cta2": "Musik hören",
+        "hero.cta3": "Tools ansehen",
 
         // Games
         "games.title": "Spiele",
@@ -103,7 +104,8 @@ const translations = {
         "hero.tagline": "Games · Music · Tools",
         "hero.desc": "Crafting mobile games, producing electronic music, and building privacy-focused tools — all from a one-person indie studio in Germany.",
         "hero.cta1": "Explore Games",
-        "hero.cta2": "Listen Now",
+        "hero.cta2": "Listen to Music",
+        "hero.cta3": "Discover Tools",
 
         "games.title": "Games",
         "games.subtitle": "Mobile arcade & puzzle experiences on Google Play",

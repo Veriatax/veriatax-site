@@ -1233,6 +1233,9 @@ a.music-card-compact {
     .hero-description { font-size: 14px; }
     .hero-cta { gap: 10px; }
     .btn { padding: 11px 22px; font-size: 13px; }
+    .hero-cta .btn { justify-content: center; }
+    .hero-cta .btn-primary { flex-basis: 100%; }
+    .hero-cta .btn-ghost { flex: 1 1 0; padding-left: 12px; padding-right: 12px; white-space: nowrap; }
     .hero-banner-img { border-radius: 12px; }
 
     /* Sections — edge to edge cards */
@@ -1395,6 +1398,7 @@ a.music-card-compact {
     .hero-tagline { font-size: 12px; }
     .hero-cta { flex-direction: column; }
     .btn { width: 100%; justify-content: center; }
+    .hero-cta .btn-ghost { flex: none; }
     .music-card-featured { flex-direction: column; text-align: center; }
     .music-cover, .music-cover img { width: 140px; height: 140px; min-width: 140px; }
 }
