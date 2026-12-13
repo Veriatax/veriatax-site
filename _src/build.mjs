@@ -46,6 +46,8 @@ const SOCIAL = [                // Fusszeile, zweite Reihe
   ['YouTube', 'https://youtube.com/@veriataxinteractive'],
 ];
 
+const PLAYLIST = 'https://open.spotify.com/playlist/6lLchaOgYox0LkAyA4uW80';   // "Veriatax Interactive – The Complete Collection"
+
 // Texte, die auf allen Unterseiten gleich sind (die Startseite nutzt js/i18n.js)
 const TEXTE = {
   de: {
@@ -334,7 +336,7 @@ function uebersicht() {
   return fuellen(vorlage('musik-uebersicht.html'), {
     NEUESTER: SONGS[0].slug, INTRO_EN: html(intro.en), JS_INTRO_DE: js(intro.de), JS_INTRO_EN: js(intro.en),
     KARTEN: karten.join('\n'), JS_KARTEN_DE: texte('de'), JS_KARTEN_EN: texte('en'),
-    ICON_SPOTIFY: ICON.spotify, ICON_APPLE: ICON.apple, JSON_LD: JSON.stringify(ld, null, 2),
+    ICON_SPOTIFY: ICON.spotify, ICON_APPLE: ICON.apple, JSON_LD: JSON.stringify(ld, null, 2), PLAYLIST: html(PLAYLIST),
   });
 }
 

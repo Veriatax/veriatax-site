@@ -10,7 +10,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Music – Veriatax Interactive">
     <meta property="og:description" content="All music releases by Veriatax Interactive: electronic singles from tropical house and melodic chill to synthwave and neon-lit EDM.">
-    <meta property="og:image" content="https://veriatax.com/images/share/what-never-fades.jpg">
+    <meta property="og:image" content="https://veriatax.com/images/share/lost-in-the-neon.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:url" content="https://veriatax.com/music/">
@@ -52,6 +52,30 @@
     "https://youtube.com/@veriataxinteractive"
   ],
   "track": [
+    {
+      "@type": "MusicRecording",
+      "name": "Lost in the Neon",
+      "url": "https://veriatax.com/music/lost-in-the-neon/",
+      "datePublished": "2026-12-04"
+    },
+    {
+      "@type": "MusicRecording",
+      "name": "Still We Move",
+      "url": "https://veriatax.com/music/still-we-move/",
+      "datePublished": "2026-11-13"
+    },
+    {
+      "@type": "MusicRecording",
+      "name": "Dream Higher",
+      "url": "https://veriatax.com/music/dream-higher/",
+      "datePublished": "2026-10-02"
+    },
+    {
+      "@type": "MusicRecording",
+      "name": "Wherever I Go",
+      "url": "https://veriatax.com/music/wherever-i-go/",
+      "datePublished": "2026-09-18"
+    },
     {
       "@type": "MusicRecording",
       "name": "What Never Fades",
@@ -350,6 +374,9 @@
         .release-genre { font-size: 12px; color: var(--accent-cyan); line-height: 1.4; }
         .release-date { font-size: 12px; color: var(--text-muted); }
         .artist-follow { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 44px; }
+        .playlist-link { text-align: center; margin-top: 18px; font-size: 14px; }
+        .playlist-link a { color: var(--text-dim); text-decoration: none; }
+        .playlist-link a:hover { color: var(--accent); text-decoration: underline; }
         @media (max-width: 640px) {
             .release-grid { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
             .release-title { font-size: 15px; }
@@ -416,29 +443,53 @@
     <div class="music-head">
         <span class="track-label" data-i18n="label">Discography</span>
         <h1 class="track-title" data-i18n="title">Music</h1>
-        <p class="track-desc" data-i18n="intro">Electronic music by Veriatax Interactive — tropical house, melodic chill, synthwave &amp; neon-lit EDM. 12 singles so far, newest first.</p>
+        <p class="track-desc" data-i18n="intro">Electronic music by Veriatax Interactive — tropical house, melodic chill, synthwave &amp; neon-lit EDM. 16 singles so far, newest first.</p>
     </div>
     <div class="release-grid">
+        <a class="release-card" href="lost-in-the-neon/">
+            <img src="../images/lost-in-the-neon.jpg" alt="" width="600" height="600" fetchpriority="high">
+            <span class="release-title">Lost in the Neon</span>
+            <span class="release-genre" data-i18n="g.lost-in-the-neon">Melodic House / Neon Sax</span>
+            <span class="release-date" data-i18n="d.lost-in-the-neon">4 December 2026</span>
+        </a>
+        <a class="release-card" href="still-we-move/">
+            <img src="../images/still-we-move.jpg" alt="" width="600" height="600">
+            <span class="release-title">Still We Move</span>
+            <span class="release-genre" data-i18n="g.still-we-move">Dark Melodic House</span>
+            <span class="release-date" data-i18n="d.still-we-move">13 November 2026</span>
+        </a>
+        <a class="release-card" href="dream-higher/">
+            <img src="../images/dream-higher.jpg" alt="" width="600" height="600">
+            <span class="release-title">Dream Higher</span>
+            <span class="release-genre" data-i18n="g.dream-higher">Uplifting House / Melodic EDM</span>
+            <span class="release-date" data-i18n="d.dream-higher">2 October 2026</span>
+        </a>
+        <a class="release-card" href="wherever-i-go/">
+            <img src="../images/wherever-i-go.jpg" alt="" width="600" height="600">
+            <span class="release-title">Wherever I Go</span>
+            <span class="release-genre" data-i18n="g.wherever-i-go">Melodic EDM / Travel Anthem</span>
+            <span class="release-date" data-i18n="d.wherever-i-go">18 September 2026</span>
+        </a>
         <a class="release-card" href="what-never-fades/">
-            <img src="../images/what-never-fades.jpg" alt="" width="600" height="600" fetchpriority="high">
+            <img src="../images/what-never-fades.jpg" alt="" width="600" height="600" loading="lazy">
             <span class="release-title">What Never Fades</span>
             <span class="release-genre" data-i18n="g.what-never-fades">Cinematic Chill / Reflective Ballad</span>
             <span class="release-date" data-i18n="d.what-never-fades">11 September 2026</span>
         </a>
         <a class="release-card" href="unshaken/">
-            <img src="../images/unshaken.jpg" alt="" width="600" height="600">
+            <img src="../images/unshaken.jpg" alt="" width="600" height="600" loading="lazy">
             <span class="release-title">Unshaken</span>
             <span class="release-genre" data-i18n="g.unshaken">Anthemic EDM / Uplifting House</span>
             <span class="release-date" data-i18n="d.unshaken">18 August 2026</span>
         </a>
         <a class="release-card" href="riverside-light/">
-            <img src="../images/riverside-light.jpg" alt="" width="600" height="600">
+            <img src="../images/riverside-light.jpg" alt="" width="600" height="600" loading="lazy">
             <span class="release-title">Riverside Light</span>
             <span class="release-genre" data-i18n="g.riverside-light">Summer House / Feel-Good EDM</span>
             <span class="release-date" data-i18n="d.riverside-light">7 August 2026</span>
         </a>
         <a class="release-card" href="one-more-sunset/">
-            <img src="../images/one-more-sunset.jpg" alt="" width="600" height="600">
+            <img src="../images/one-more-sunset.jpg" alt="" width="600" height="600" loading="lazy">
             <span class="release-title">One More Sunset</span>
             <span class="release-genre" data-i18n="g.one-more-sunset">Melodic Chill / Sunset Ballad</span>
             <span class="release-date" data-i18n="d.one-more-sunset">22 July 2026</span>
@@ -502,6 +553,7 @@
             <span data-i18n="follow.apple">Follow on Apple Music</span>
         </a>
     </div>
+    <p class="playlist-link"><a href="https://open.spotify.com/playlist/6lLchaOgYox0LkAyA4uW80" target="_blank" rel="noopener"><span data-i18n="playlist">All songs as a Spotify playlist: The Complete Collection</span> &rarr;</a></p>
 </div>
 
 </main>
@@ -545,9 +597,18 @@ const pageTrans = {
         ...COMMON_TRANS.de,
         "label": "Diskografie",
         "title": "Musik",
-        "intro": "Elektronische Musik von Veriatax Interactive — Tropical House, Melodic Chill, Synthwave & Neon-EDM. Bisher 12 Singles, die neueste zuerst.",
+        "intro": "Elektronische Musik von Veriatax Interactive — Tropical House, Melodic Chill, Synthwave & Neon-EDM. Bisher 16 Singles, die neueste zuerst.",
         "follow.spotify": "Auf Spotify folgen",
         "follow.apple": "Auf Apple Music folgen",
+        "playlist": "Alle Songs als Spotify-Playlist: The Complete Collection",
+        "g.lost-in-the-neon": "Melodic House / Neon Sax",
+        "d.lost-in-the-neon": "4. Dezember 2026",
+        "g.still-we-move": "Dark Melodic House",
+        "d.still-we-move": "13. November 2026",
+        "g.dream-higher": "Uplifting House / Melodic EDM",
+        "d.dream-higher": "2. Oktober 2026",
+        "g.wherever-i-go": "Melodic EDM / Reise-Hymne",
+        "d.wherever-i-go": "18. September 2026",
         "g.what-never-fades": "Cinematic Chill / Nachdenkliche Ballade",
         "d.what-never-fades": "11. September 2026",
         "g.unshaken": "Anthemic EDM / Uplifting House",
@@ -577,9 +638,18 @@ const pageTrans = {
         ...COMMON_TRANS.en,
         "label": "Discography",
         "title": "Music",
-        "intro": "Electronic music by Veriatax Interactive — tropical house, melodic chill, synthwave & neon-lit EDM. 12 singles so far, newest first.",
+        "intro": "Electronic music by Veriatax Interactive — tropical house, melodic chill, synthwave & neon-lit EDM. 16 singles so far, newest first.",
         "follow.spotify": "Follow on Spotify",
         "follow.apple": "Follow on Apple Music",
+        "playlist": "All songs as a Spotify playlist: The Complete Collection",
+        "g.lost-in-the-neon": "Melodic House / Neon Sax",
+        "d.lost-in-the-neon": "4 December 2026",
+        "g.still-we-move": "Dark Melodic House",
+        "d.still-we-move": "13 November 2026",
+        "g.dream-higher": "Uplifting House / Melodic EDM",
+        "d.dream-higher": "2 October 2026",
+        "g.wherever-i-go": "Melodic EDM / Travel Anthem",
+        "d.wherever-i-go": "18 September 2026",
         "g.what-never-fades": "Cinematic Chill / Reflective Ballad",
         "d.what-never-fades": "11 September 2026",
         "g.unshaken": "Anthemic EDM / Uplifting House",
