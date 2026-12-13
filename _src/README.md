@@ -98,7 +98,7 @@ Alle Songs stehen in `_src/musik.json`. Daraus erzeugt das Skript:
 |---|---|
 | `slug` | Adresse und Bildname, nur Kleinbuchstaben und Bindestriche |
 | `titel` | Songtitel |
-| `titelZusatz` | steht im Browser-Tab hinter dem Titel |
+| `titelZusatz` | steht im Browser-Tab hinter dem Titel; ein Text für beide Sprachen oder `{ "de": …, "en": … }`, wenn er übersetzt werden soll |
 | `datum` | Erscheinungstag als JJJJ-MM-TT |
 | `genre`, `text` | Genre und Beschreibung, Deutsch und Englisch |
 | `kurz` | optional: kürzerer Text für die Startseite; sonst nimmt das Skript den ersten Satz |

@@ -231,6 +231,7 @@ const fehler = [];
 const MUSIK = JSON.parse(fs.readFileSync(path.join(ROOT, '_src/musik.json'), 'utf8'));
 for (const s of MUSIK) {
   for (const f of ['slug', 'titel', 'titelZusatz', 'datum', 'genre', 'text']) if (!s[f]) fehler.push(`musik.json: "${s.slug || '?'}" ohne ${f}`);
+  if (s.titelZusatz && typeof s.titelZusatz !== 'string' && !(s.titelZusatz.de && s.titelZusatz.en)) fehler.push(`musik.json: "${s.slug}" titelZusatz braucht de und en`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s.datum || '')) fehler.push(`musik.json: "${s.slug}" Datum bitte als JJJJ-MM-TT`);
   if (!s.spotify && !s.vormerken) fehler.push(`musik.json: "${s.slug}" braucht "spotify" oder "vormerken"`);
   for (const b of [`images/${s.slug}.jpg`, `images/thumbs/${s.slug}.jpg`, `images/share/${s.slug}.jpg`]) {
@@ -255,6 +256,7 @@ const datumText = (iso, lang) => {
 const datumZeile = (s, lang) => s.vormerken
   ? (lang === 'de' ? `Erscheint am ${datumText(s.datum, 'de')}` : `Out ${datumText(s.datum, 'en')}`) + ' · Veriatax Interactive'
   : (lang === 'de' ? `Veröffentlicht: ${datumText(s.datum, 'de')}` : `Released: ${datumText(s.datum, 'en')}`) + ' · Veriatax Interactive';
+const zusatz = (s, lang) => (typeof s.titelZusatz === 'string' ? s.titelZusatz : s.titelZusatz[lang]);   // Text oder { de, en }
 const kurztext = (s, lang) => (s.kurz && s.kurz[lang]) || s.text[lang].split(/(?<=[.!?])\s/)[0];
 
 const html = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -302,7 +304,7 @@ function songseite(s) {
     datePublished: s.datum, sameAs: [s.spotify, s.apple].filter(Boolean),
   };
   return fuellen(vorlage('musik-song.html'), {
-    SLUG: s.slug, TITEL: html(s.titel), TITEL_ZUSATZ: html(s.titelZusatz), TEXT_EN: html(s.text.en), GENRE_EN: html(s.genre.en),
+    SLUG: s.slug, TITEL: html(s.titel), TITEL_ZUSATZ: html(zusatz(s, 'en')), TEXT_EN: html(s.text.en), GENRE_EN: html(s.genre.en),
     DATUM_ZEILE_EN: html(datumZeile(s, 'en')), JSON_LD: JSON.stringify(ld, null, 2), HOEREN: hoeren.join('\n'), MEHR: mehr.join('\n'),
     JS_GENRE_DE: js(s.genre.de), JS_TEXT_DE: js(s.text.de), JS_DATUM_ZEILE_DE: js(datumZeile(s, 'de')),
     JS_GENRE_EN: js(s.genre.en), JS_TEXT_EN: js(s.text.en), JS_DATUM_ZEILE_EN: js(datumZeile(s, 'en')),
@@ -455,6 +457,7 @@ const META_DE = {
     description: 'Tippe, damit dein Zirkuslöwe durch lodernde Feuerringe springt. Kostenloses Ein-Tipp-Arcade-Spiel für Android mit sechs Charakteren, drei Schwierigkeitsgraden, weltweiten Bestenlisten, täglichen Herausforderungen, Power-Ups und Boss-Ringen.',
     ogTitle: 'Flame Leap Lion: Circus Run – kostenloses Ein-Tipp-Arcade-Spiel',
     ogDescription: 'Tippe und spring durch lodernde Feuerringe. Sechs Charaktere, weltweite Bestenlisten, tägliche Herausforderungen, Power-Ups und Boss-Ringe – kostenlos bei Google Play.',
+    videoDescription: 'Spielszenen vom Hauptmenü über Feuerringe und Kombos bis zum neuen Highscore.',
   },
   'games/mindforge/': {
     title: 'MindForge – Sudoku, Mathe-Rätsel & Kreuzworträtsel für Android',
@@ -476,7 +479,7 @@ const META_DE = {
   },
 };
 for (const s of SONGS) META_DE[`music/${s.slug}/`] = {
-  title: `${s.titel} – ${s.titelZusatz} | Veriatax`, description: s.text.de,
+  title: `${s.titel} – ${zusatz(s, 'de')} | Veriatax`, description: s.text.de,
   ogTitle: `${s.titel} – Veriatax Interactive`, ogDescription: s.text.de, genre: s.genre.de,
 };
 
@@ -605,12 +608,23 @@ function deutscheFassung(enText, enDatei, deDatei, i18nJs) {
     .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${deUrl}$2`)
     .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${deUrl}$2`);
   // strukturierte Daten: Adresse, Beschreibung und Sprache der deutschen Fassung
+  const videoDe = {};   // Dateiname englisches Video/Vorschaubild -> deutsches
+  for (const [v] of enText.matchAll(/<video\b[^>]*>/g)) for (const a of ['src', 'poster']) {
+    const e = holeAttr(v, `data-${a}-en`), d = holeAttr(v, `data-${a}-de`);
+    if (e && d) videoDe[path.posix.basename(e)] = path.posix.basename(d);
+  }
   t = t.replace(/(<script type="application\/ld\+json">\s*)([\s\S]*?)(\s*<\/script>)/, (g, a, j, z) => {
     const ld = JSON.parse(j);
     if (ld.url === enUrl) ld.url = deUrl;
     if (ld.description) ld.description = meta.description;
     if (ld.inLanguage) ld.inLanguage = 'de';
     if (meta.genre && ld.genre) ld.genre = meta.genre;
+    if (ld.trailer) {
+      if (meta.videoDescription) ld.trailer.description = meta.videoDescription;
+      else fehler.push(`deutsche Fassung: META_DE fuer "${pfad}" braucht videoDescription`);
+      for (const k of ['contentUrl', 'thumbnailUrl']) if (videoDe[path.posix.basename(ld.trailer[k] || '')])
+        ld.trailer[k] = ld.trailer[k].replace(/[^/]+$/, videoDe[path.posix.basename(ld.trailer[k])]);
+    }
     return a + JSON.stringify(ld, null, 2) + z;
   });
   // 4. Bausteine fuer /de/ schreiben

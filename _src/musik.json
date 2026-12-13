@@ -75,7 +75,7 @@
   {
     "slug": "one-more-sunset",
     "titel": "One More Sunset",
-    "titelZusatz": "Melodic Chill / Sunset Ballad",
+    "titelZusatz": { "de": "Melodic Chill / Sunset-Ballade", "en": "Melodic Chill / Sunset Ballad" },
     "datum": "2026-07-22",
     "genre": {
       "de": "Melodic Chill / Sunset-Ballade",
