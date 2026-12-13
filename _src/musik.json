@@ -1,5 +1,104 @@
 [
   {
+    "slug": "lost-in-the-neon",
+    "titel": "Lost in the Neon",
+    "titelZusatz": "Melodic House / Neon Sax",
+    "datum": "2026-12-04",
+    "genre": {
+      "de": "Melodic House / Neon Sax",
+      "en": "Melodic House / Neon Sax"
+    },
+    "text": {
+      "de": "Regennasse Promenade, Palmen im Neonlicht, ein Saxofon über dem Fluss. Dieselben Straßen wie immer — bis ein Funke alle Farben zurückbringt. Ein Track über das Aufwachen irgendwo zwischen dem, wer du gestern warst, und dem, wer du sein sollst.",
+      "en": "Rain-slick promenade, palm trees in neon, a saxophone drifting over the river. Same old streets — until a spark brings every colour back to life. A track about waking up somewhere between who you were yesterday and who you're meant to be."
+    },
+    "spotify": "https://open.spotify.com/track/7rcaHX5ggmmQGUmbpGsSQi",
+    "apple": "https://music.apple.com/de/song/lost-in-the-neon/6834646705",
+    "kurz": {
+      "de": "Regennasse Promenade, Palmen im Neonlicht, ein Saxofon über dem Fluss. Dieselben Straßen wie immer — bis ein Funke alle Farben zurückbringt.",
+      "en": "Rain-slick promenade, palm trees in neon, a saxophone drifting over the river. Same old streets — until a spark brings every colour back to life."
+    },
+    "aehnlich": [
+      "control-the-night",
+      "neon-monsoon",
+      "golden-motion",
+      "midnight-motorbike"
+    ]
+  },
+  {
+    "slug": "still-we-move",
+    "titel": "Still We Move",
+    "titelZusatz": "Dark Melodic House",
+    "datum": "2026-11-13",
+    "genre": {
+      "de": "Dark Melodic House",
+      "en": "Dark Melodic House"
+    },
+    "text": {
+      "de": "Zwei Wölfe auf einem regennassen Felsen, unten leuchtet die Stadt, Donner rollt über die Skyline. Ein Track über Zusammenhalt, der keine Worte braucht — wenn einer von uns verloren geht, finden wir ihn, egal wo.",
+      "en": "Two wolves on a rain-soaked ridge, the city glowing below, thunder rolling over the skyline. A track about the kind of loyalty that needs no words — if one of us is lost, we find them, no matter where we are."
+    },
+    "spotify": "https://open.spotify.com/track/7biESWtBDpkrxaUtCzBNqd",
+    "apple": "https://music.apple.com/de/song/still-we-move/6820839318",
+    "kurz": {
+      "de": "Zwei Wölfe auf einem regennassen Felsen, unten leuchtet die Stadt. Ein Track über Zusammenhalt, der keine Worte braucht.",
+      "en": "Two wolves on a rain-soaked ridge, the city glowing below. A track about the kind of loyalty that needs no words."
+    },
+    "aehnlich": [
+      "only-with-my-team",
+      "control-the-night",
+      "neon-monsoon",
+      "unshaken"
+    ]
+  },
+  {
+    "slug": "dream-higher",
+    "titel": "Dream Higher",
+    "titelZusatz": "Uplifting House / Melodic EDM",
+    "datum": "2026-10-02",
+    "genre": {
+      "de": "Uplifting House / Melodic EDM",
+      "en": "Uplifting House / Melodic EDM"
+    },
+    "text": {
+      "de": "Ein Gipfel über den Wolken, Kristall unter den Füßen, eine Treppe aus Licht hinauf zu den Sternen. Über das große Träumen mit offenen Augen — denn wenn ein Traum wahr wird, wartet schon der nächste Himmel.",
+      "en": "A summit above the clouds, crystal underfoot, a staircase of light climbing into the stars. About dreaming big with your eyes wide open — because when one dream comes true, there's always another sky."
+    },
+    "spotify": "https://open.spotify.com/track/2kEooU29WraMiC8hLH38ux",
+    "apple": "https://music.apple.com/de/song/dream-higher/6811410242",
+    "aehnlich": [
+      "unshaken",
+      "what-never-fades",
+      "wherever-i-go",
+      "golden-pulse"
+    ]
+  },
+  {
+    "slug": "wherever-i-go",
+    "titel": "Wherever I Go",
+    "titelZusatz": {
+      "de": "Melodic EDM / Reise-Hymne",
+      "en": "Melodic EDM / Travel Anthem"
+    },
+    "datum": "2026-09-18",
+    "genre": {
+      "de": "Melodic EDM / Reise-Hymne",
+      "en": "Melodic EDM / Travel Anthem"
+    },
+    "text": {
+      "de": "Ein Rucksack, Sonnenuntergang über der Bucht und ein Wegweiser nach New York, Saigon, Tokio — und nach Hause. Ein Track darüber, jedem Horizont nachzujagen und zu merken, dass jeder Weg zum selben Menschen zurückführt.",
+      "en": "A backpack, a sunset over the bay and a signpost to New York, Saigon, Tokyo — and home. A track about chasing every horizon, only to find that every road leads back to the same person."
+    },
+    "spotify": "https://open.spotify.com/track/6Fg7Xrqg29SI6Te1ZOMGPN",
+    "apple": "https://music.apple.com/de/song/wherever-i-go/6814010141",
+    "aehnlich": [
+      "riverside-light",
+      "dream-higher",
+      "saigon-sunrise",
+      "one-more-sunset"
+    ]
+  },
+  {
     "slug": "what-never-fades",
     "titel": "What Never Fades",
     "titelZusatz": "Cinematic Chill",
@@ -75,7 +174,10 @@
   {
     "slug": "one-more-sunset",
     "titel": "One More Sunset",
-    "titelZusatz": { "de": "Melodic Chill / Sunset-Ballade", "en": "Melodic Chill / Sunset Ballad" },
+    "titelZusatz": {
+      "de": "Melodic Chill / Sunset-Ballade",
+      "en": "Melodic Chill / Sunset Ballad"
+    },
     "datum": "2026-07-22",
     "genre": {
       "de": "Melodic Chill / Sunset-Ballade",

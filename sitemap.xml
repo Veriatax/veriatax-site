@@ -2,12 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://veriatax.com/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-12-04</lastmod>
         <priority>1.0</priority>
     </url>
     <url>
         <loc>https://veriatax.com/de/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-12-04</lastmod>
         <priority>1.0</priority>
     </url>
     <url>
@@ -42,43 +42,83 @@
     </url>
     <url>
         <loc>https://veriatax.com/music/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-12-04</lastmod>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://veriatax.com/de/music/</loc>
+        <lastmod>2026-12-04</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://veriatax.com/music/lost-in-the-neon/</loc>
+        <lastmod>2026-12-04</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://veriatax.com/de/music/lost-in-the-neon/</loc>
+        <lastmod>2026-12-04</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://veriatax.com/music/still-we-move/</loc>
         <lastmod>2026-11-27</lastmod>
         <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://veriatax.com/de/music/still-we-move/</loc>
+        <lastmod>2026-11-27</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://veriatax.com/music/dream-higher/</loc>
+        <lastmod>2026-11-27</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://veriatax.com/de/music/dream-higher/</loc>
+        <lastmod>2026-11-27</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://veriatax.com/music/wherever-i-go/</loc>
+        <lastmod>2026-11-27</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://veriatax.com/de/music/wherever-i-go/</loc>
+        <lastmod>2026-11-27</lastmod>
+        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://veriatax.com/music/what-never-fades/</loc>
         <lastmod>2026-11-27</lastmod>
-        <priority>0.8</priority>
+        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://veriatax.com/de/music/what-never-fades/</loc>
         <lastmod>2026-11-27</lastmod>
-        <priority>0.8</priority>
+        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://veriatax.com/music/unshaken/</loc>
         <lastmod>2026-11-27</lastmod>
-        <priority>0.8</priority>
+        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://veriatax.com/de/music/unshaken/</loc>
         <lastmod>2026-11-27</lastmod>
-        <priority>0.8</priority>
+        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://veriatax.com/music/riverside-light/</loc>
         <lastmod>2026-11-27</lastmod>
-        <priority>0.8</priority>
+        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://veriatax.com/de/music/riverside-light/</loc>
         <lastmod>2026-11-27</lastmod>
-        <priority>0.8</priority>
+        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://veriatax.com/music/one-more-sunset/</loc>

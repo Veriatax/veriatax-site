@@ -852,6 +852,22 @@ a.music-card-compact {
     margin-top: 48px;
 }
 
+.playlist-link {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.playlist-link a {
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.playlist-link a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
 .btn-spotify,
 .btn-apple {
     display: inline-flex;
