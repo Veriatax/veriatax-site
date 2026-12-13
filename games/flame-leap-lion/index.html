@@ -272,6 +272,10 @@
             margin-bottom: 6px;
         }
         .feature p { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+        /* Bei drei Spalten (ab 808px Fensterbreite) eine halbe letzte Reihe auffuellen */
+        @media (min-width: 808px) {
+            .feature:last-child:nth-child(3n+2) { grid-column: span 2; }
+        }
     
         /* Navbar - matches main page */
         .navbar {
@@ -483,11 +487,6 @@
             <p data-i18n="f9d">The whole game is available in German and English.</p>
         </div>
         <div class="feature">
-            <div class="feature-icon">🎵</div>
-            <h3 data-i18n="f6t">Original Soundtrack</h3>
-            <p data-i18n="f6d">An instrumental circus-themed soundtrack composed specifically for the game — no vocals, made for the big top rather than the playlist.</p>
-        </div>
-        <div class="feature">
             <div class="feature-icon">⚡</div>
             <h3 data-i18n="f5t">Smooth Performance</h3>
             <p data-i18n="f5d">Built with React + Capacitor for buttery smooth 60fps on modern Android devices. Quick sessions, perfect for short breaks.</p>
@@ -558,8 +557,6 @@ const pageTrans = {
         "f4d": "Schild, Langsam, Magnet, Mini, Riese und Rettungssprung. Boss-Ringe stellen sich in den Weg, und der Regenbogen-Bonus bringt Extrapunkte.",
         "f5t": "Flüssige Performance",
         "f5d": "Gebaut mit React + Capacitor für butterweiche 60fps auf modernen Android-Geräten. Kurze Runden, perfekt für zwischendurch.",
-        "f6t": "Eigener Soundtrack",
-        "f6d": "Ein instrumentaler Soundtrack im Zirkus-Thema, eigens für das Spiel komponiert — ohne Gesang, gemacht für die Manege statt für die Playlist.",
         "end.line": "Kostenlos spielbar, kein Konto nötig — einfach tippen und springen.",
         "f7t": "Tagesbelohnung & Challenges",
         "f7d": "Eine Tagesbelohnung mit Sieben-Tage-Serie und tägliche Challenges, die zusätzliche Münzen bringen.",
@@ -587,8 +584,6 @@ const pageTrans = {
         "f4d": "Shield, Slow, Magnet, Mini, Giant and Rescue Bounce. Boss rings block the way, and the rainbow bonus pays out extra points.",
         "f5t": "Smooth Performance",
         "f5d": "Built with React + Capacitor for buttery smooth 60fps on modern Android devices. Quick sessions, perfect for short breaks.",
-        "f6t": "Original Soundtrack",
-        "f6d": "An instrumental circus-themed soundtrack composed specifically for the game — no vocals, made for the big top rather than the playlist.",
         "end.line": "Free to play, no account required — just tap and leap.",
         "f7t": "Daily Reward & Challenges",
         "f7d": "A daily reward with a seven-day streak, plus daily challenges that earn you extra coins.",
