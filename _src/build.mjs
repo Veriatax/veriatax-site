@@ -101,22 +101,22 @@ const BAUSTEINE = {
     ];
   },
 
-  navigation({ p, schalter, link, lang }) {
+  navigation({ p, schalter, link, lang, deLink }) {
     const start = schalter.has('startseite');
     const ziel = z => (start ? (z || '#') : link(z));
     const klick = z => (start && !z ? ' onclick="scrollToTop(event)"' : '');
     return [
       '<header class="navbar" id="navbar">',
       '    <div class="nav-inner">',
-      `        <a href="${ziel('')}" class="logo"${klick('')}>`,
+      `        <a href="${ziel('')}"${start ? '' : deLink('')} class="logo"${klick('')}>`,
       `            <img src="${p}images/logo-120.webp" alt="Veriatax Interactive" class="logo-img" width="38" height="38">`,
       '            <span class="logo-text">VERIATAX</span>',
       '        </a>',
       '        <nav class="nav-links" id="navLinks">',
-      ...NAVIGATION.map(([z, k, t]) => `            <a href="${ziel(z)}" class="nav-link"${klick(z)}${i18n(k)}>${t}</a>`),
+      ...NAVIGATION.map(([z, k, t]) => `            <a href="${ziel(z)}"${start ? '' : deLink(z)} class="nav-link"${klick(z)}${i18n(k)}>${t}</a>`),
       `            <button class="lang-toggle" id="langToggle" onclick="toggleLang()" title="Sprache / Language">${lang === 'de' ? 'EN' : 'DE'}</button>`,
       '        </nav>',
-      '        <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">',
+      `        <button class="nav-toggle" id="navToggle" aria-label="${lang === 'de' ? 'Menü' : 'Menu'}" aria-expanded="false" aria-controls="navLinks">`,
       '            <span></span><span></span><span></span>',
       '        </button>',
       '    </div>',
@@ -124,7 +124,7 @@ const BAUSTEINE = {
     ];
   },
 
-  fusszeile({ p, schalter, link }) {
+  fusszeile({ p, schalter, link, deLink }) {
     const z = [
       `<footer class="site-footer${schalter.has('flach') ? ' flach' : ''}">`,
       '    <div class="site-footer-brand">',
@@ -132,7 +132,7 @@ const BAUSTEINE = {
       '        <span>VERIATAX INTERACTIVE</span>',
       '    </div>',
       '    <div class="site-footer-row">',
-      ...RECHTLICHES.map(([ziel, k, t]) => `        <a href="${link(ziel)}"${i18n(k)}>${t}</a>`),
+      ...RECHTLICHES.map(([ziel, k, t]) => `        <a href="${link(ziel)}"${deLink(ziel)}${i18n(k)}>${t}</a>`),
       '    </div>',
     ];
     if (!schalter.has('ohne-social')) {
@@ -170,6 +170,26 @@ const BAUSTEINE = {
       '    .nav-links { align-items: stretch; }',
       '    .navbar:has(.nav-links.open) { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(6,8,15,0.97); }',
       '}',
+    ];
+  },
+
+  // Rechtliches und 404 haben keine eigene deutsche Fassung, nur einen Umschalter. Steht die Seite
+  // auf Deutsch, zeigen Navigation und Fusszeile direkt auf die deutschen Seiten (data-href-de).
+  sprachlinks() {
+    return [
+      '<script>',
+      '(function () {',
+      '    function links() {',
+      "        var de = document.documentElement.lang === 'de';",
+      "        document.querySelectorAll('a[data-href-de]').forEach(function (a) {",
+      "            if (!a.hasAttribute('data-href-en')) a.setAttribute('data-href-en', a.getAttribute('href'));",
+      "            a.setAttribute('href', a.getAttribute(de ? 'data-href-de' : 'data-href-en'));",
+      '        });',
+      '    }',
+      "    new MutationObserver(links).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });",
+      "    document.addEventListener('DOMContentLoaded', links);",
+      '})();',
+      '</script>',
     ];
   },
 
@@ -470,18 +490,20 @@ function bausteineEinsetzen(text, datei, lang = 'en') {
   const p = pfadZurWurzel(datei);
   const pfad = seitenpfad(datei);
   const link = z => (lang === 'de' && hatDeutsch(z) ? `${p}de/${z}` : p + z);
+  const deLink = z => (lang === 'en' && !hatDeutsch(pfad) && hatDeutsch(z) ? ` data-href-de="${p}de/${z}"` : '');
   const neu = text.replace(MARKE, (ganz, einzug, auf, name, schalterText, zu, _innen, einzug2, auf2, zu2) => {
     const fn = BAUSTEINE[name];
     if (!fn) { fehler.push(`${path.relative(ROOT, datei)}: unbekannter Baustein "${name}"`); return ganz; }
     bausteine++;
     const schalter = new Set(schalterText.trim().split(/\s+/).filter(Boolean));
-    const zeilen = fn({ p, schalter, lang, pfad, link }).map(l => (l ? einzug + l : l));
+    const zeilen = fn({ p, schalter, lang, pfad, link, deLink }).map(l => (l ? einzug + l : l));
     return `${einzug}${auf} gemeinsam:${name}${schalterText} ${zu}\n${zeilen.join('\n')}\n${einzug}${auf2} /gemeinsam:${name} ${zu2}`;
   });
   const offen = (neu.match(/gemeinsam:[a-z-]+/g) || []).length - 2 * ((neu.match(/\/gemeinsam:[a-z-]+/g) || []).length);
   if (offen !== 0) fehler.push(`${path.relative(ROOT, datei)}: Markierung ohne Gegenstueck`);
   if (/\/gemeinsam:[a-z-]+ (?!-->|\*\/)/.test(neu)) fehler.push(`${path.relative(ROOT, datei)}: Schlussmarkierung bitte ohne Schalter, z. B. <!-- /gemeinsam:fusszeile -->`);
   if (DEUTSCH.includes(pfad) && !neu.includes('gemeinsam:sprache')) fehler.push(`${path.relative(ROOT, datei)}: Baustein "sprache" fehlt`);
+  if (neu.includes('data-href-de=') && !neu.includes('gemeinsam:sprachlinks')) fehler.push(`${path.relative(ROOT, datei)}: Baustein "sprachlinks" fehlt`);
   return neu;
 }
 
@@ -595,8 +617,9 @@ function deutscheFassung(enText, enDatei, deDatei, i18nJs) {
   t = bausteineEinsetzen(t, deDatei, 'de');
   // 5. Texte, Bilder und Video in der deutschen Fassung
   t = ohneSkripte(t, teil => texteEinsetzen(teil, d)
-    .replace(/<img\b[^>]*\sdata-src-de="[^"]*"[^>]*>/g, tag => {
-      let n = attr(tag, 'src', holeAttr(tag, 'data-src-de'));
+    .replace(/<img\b[^>]*\sdata-(?:src|alt)-de="[^"]*"[^>]*>/g, tag => {
+      let n = tag;
+      if (holeAttr(tag, 'data-src-de') !== null) n = attr(n, 'src', holeAttr(tag, 'data-src-de'));
       if (holeAttr(tag, 'data-alt-de') !== null) n = attr(n, 'alt', holeAttr(tag, 'data-alt-de'));
       return n;
     })

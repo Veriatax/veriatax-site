@@ -879,13 +879,13 @@ a.music-card-compact {
 }
 
 .btn-apple {
-    background: linear-gradient(135deg, #fb5c74, #fa233b);
+    background: linear-gradient(135deg, #e11d48, #c8102e);   /* weisse Schrift mind. 4,7:1 */
 }
 
 .btn-apple:hover {
-    background: linear-gradient(135deg, #fc7183, #fb3a50);
+    background: linear-gradient(135deg, #e11d48, #d6203f);
     transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(250, 35, 59, 0.3);
+    box-shadow: 0 8px 30px rgba(225, 29, 72, 0.3);
 }
 
 .btn-spotify svg,
