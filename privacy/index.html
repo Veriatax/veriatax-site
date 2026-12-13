@@ -169,16 +169,16 @@
 <!-- gemeinsam:navigation -->
 <header class="navbar" id="navbar">
     <div class="nav-inner">
-        <a href="../" class="logo">
+        <a href="../" data-href-de="../de/" class="logo">
             <img src="../images/logo-120.webp" alt="Veriatax Interactive" class="logo-img" width="38" height="38">
             <span class="logo-text">VERIATAX</span>
         </a>
         <nav class="nav-links" id="navLinks">
-            <a href="../" class="nav-link" data-i18n="nav.home">Home</a>
-            <a href="../#games" class="nav-link" data-i18n="nav.games">Games</a>
-            <a href="../#music" class="nav-link" data-i18n="nav.music">Music</a>
-            <a href="../#tools" class="nav-link">Tools</a>
-            <a href="../#about" class="nav-link" data-i18n="nav.about">About</a>
+            <a href="../" data-href-de="../de/" class="nav-link" data-i18n="nav.home">Home</a>
+            <a href="../#games" data-href-de="../de/#games" class="nav-link" data-i18n="nav.games">Games</a>
+            <a href="../#music" data-href-de="../de/#music" class="nav-link" data-i18n="nav.music">Music</a>
+            <a href="../#tools" data-href-de="../de/#tools" class="nav-link">Tools</a>
+            <a href="../#about" data-href-de="../de/#about" class="nav-link" data-i18n="nav.about">About</a>
             <button class="lang-toggle" id="langToggle" onclick="toggleLang()" title="Sprache / Language">DE</button>
         </nav>
         <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
@@ -195,7 +195,7 @@
     <div id="content-en" class="lang-content active">
 
         <h1>Privacy Policy</h1>
-        <p class="updated"><strong>Last updated:</strong> 27.11.2026</p>
+        <p class="updated"><strong>Last updated:</strong> 13.12.2026</p>
 
         <p>Veriatax Interactive (operated by Sven Martin Laschke, sole proprietor) develops and publishes mobile games and applications. We are committed to protecting your privacy and handling data transparently and responsibly.</p>
 
@@ -284,6 +284,9 @@
         <h3>Fonts (Website)</h3>
         <p>The fonts used on this website (Rajdhani and Exo 2) are stored on this website itself and are delivered together with the pages via GitHub Pages and Cloudflare (see "Hosting &amp; Infrastructure"). Your browser does not connect to any external font service such as Google Fonts or Bunny Fonts.</p>
 
+        <h3>Language Setting (Website)</h3>
+        <p>When you choose a language with the DE/EN button, your browser stores this choice locally on your device (local storage, entry "veriatax-lang") so that the website opens in the same language on your next visit. The entry does not leave your device and is not transmitted to us. You can delete it at any time in your browser settings. Legal basis: § 25(2) no. 2 TDDDG, as the storage is strictly necessary for the language setting you requested.</p>
+
         <h3>Hosting & Infrastructure (Website)</h3>
         <p>This website is hosted on GitHub Pages and delivered via Cloudflare. When accessing this website, technical data such as IP address, browser type, and referrer URL are automatically processed by these services. This is technically required to ensure the security and reliability of the website (legal basis: Art. 6(1)(f) GDPR).</p>
 
@@ -352,7 +355,7 @@
     <div id="content-de" class="lang-content">
 
         <h1>Datenschutzerklärung</h1>
-        <p class="updated"><strong>Letzte Aktualisierung:</strong> 27.11.2026</p>
+        <p class="updated"><strong>Letzte Aktualisierung:</strong> 13.12.2026</p>
 
         <p>Veriatax Interactive (Inhaber: Sven Martin Laschke, Einzelunternehmer) entwickelt und veröffentlicht mobile Spiele und Anwendungen.</p>
 
@@ -441,6 +444,9 @@
         <h3>Schriftarten (Website)</h3>
         <p>Die auf dieser Website verwendeten Schriftarten (Rajdhani und Exo 2) liegen auf dieser Website selbst und werden zusammen mit den Seiten über GitHub Pages und Cloudflare ausgeliefert (siehe „Hosting &amp; Infrastruktur“). Ihr Browser baut dabei keine Verbindung zu externen Schriftarten-Diensten wie Google Fonts oder Bunny Fonts auf.</p>
 
+        <h3>Spracheinstellung (Website)</h3>
+        <p>Wenn Sie über den Knopf DE/EN eine Sprache wählen, speichert Ihr Browser diese Wahl lokal auf Ihrem Gerät (Local Storage, Eintrag „veriatax-lang“), damit Ihnen die Website beim nächsten Besuch in derselben Sprache angezeigt wird. Der Eintrag verlässt Ihr Gerät nicht und wird nicht an uns übertragen. Sie können ihn jederzeit in den Einstellungen Ihres Browsers löschen. Rechtsgrundlage: § 25 Abs. 2 Nr. 2 TDDDG, da die Speicherung für die von Ihnen gewünschte Spracheinstellung unbedingt erforderlich ist.</p>
+
         <h3>Hosting & Infrastruktur (Website)</h3>
         <p>Diese Website wird über GitHub Pages gehostet und über Cloudflare ausgeliefert. Beim Aufruf dieser Website werden technische Daten wie IP-Adresse, Browsertyp und Referrer-URL automatisch durch diese Dienste verarbeitet. Dies ist technisch erforderlich, um die Sicherheit und Stabilität der Website zu gewährleisten (Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO).</p>
 
@@ -515,7 +521,7 @@
         <span>VERIATAX INTERACTIVE</span>
     </div>
     <div class="site-footer-row">
-        <a href="../" data-i18n="footer.home">Home</a>
+        <a href="../" data-href-de="../de/" data-i18n="footer.home">Home</a>
         <a href="../privacy/" data-i18n="footer.privacy">Privacy</a>
         <a href="../impressum/">Impressum</a>
         <a href="../licenses/" data-i18n="footer.licenses">Open-source licenses</a>
@@ -622,5 +628,20 @@ document.addEventListener('DOMContentLoaded', initLang);
 <script data-goatcounter="https://veriatax.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 <!-- /gemeinsam:statistik -->
+<!-- gemeinsam:sprachlinks -->
+<script>
+(function () {
+    function links() {
+        var de = document.documentElement.lang === 'de';
+        document.querySelectorAll('a[data-href-de]').forEach(function (a) {
+            if (!a.hasAttribute('data-href-en')) a.setAttribute('data-href-en', a.getAttribute('href'));
+            a.setAttribute('href', a.getAttribute(de ? 'data-href-de' : 'data-href-en'));
+        });
+    }
+    new MutationObserver(links).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    document.addEventListener('DOMContentLoaded', links);
+})();
+</script>
+<!-- /gemeinsam:sprachlinks -->
 </body>
 </html>

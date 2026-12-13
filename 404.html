@@ -180,16 +180,16 @@
 <!-- gemeinsam:navigation -->
 <header class="navbar" id="navbar">
     <div class="nav-inner">
-        <a href="/" class="logo">
+        <a href="/" data-href-de="/de/" class="logo">
             <img src="/images/logo-120.webp" alt="Veriatax Interactive" class="logo-img" width="38" height="38">
             <span class="logo-text">VERIATAX</span>
         </a>
         <nav class="nav-links" id="navLinks">
-            <a href="/" class="nav-link" data-i18n="nav.home">Home</a>
-            <a href="/#games" class="nav-link" data-i18n="nav.games">Games</a>
-            <a href="/#music" class="nav-link" data-i18n="nav.music">Music</a>
-            <a href="/#tools" class="nav-link">Tools</a>
-            <a href="/#about" class="nav-link" data-i18n="nav.about">About</a>
+            <a href="/" data-href-de="/de/" class="nav-link" data-i18n="nav.home">Home</a>
+            <a href="/#games" data-href-de="/de/#games" class="nav-link" data-i18n="nav.games">Games</a>
+            <a href="/#music" data-href-de="/de/#music" class="nav-link" data-i18n="nav.music">Music</a>
+            <a href="/#tools" data-href-de="/de/#tools" class="nav-link">Tools</a>
+            <a href="/#about" data-href-de="/de/#about" class="nav-link" data-i18n="nav.about">About</a>
             <button class="lang-toggle" id="langToggle" onclick="toggleLang()" title="Sprache / Language">DE</button>
         </nav>
         <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
@@ -221,7 +221,7 @@
         <span>VERIATAX INTERACTIVE</span>
     </div>
     <div class="site-footer-row">
-        <a href="/" data-i18n="footer.home">Home</a>
+        <a href="/" data-href-de="/de/" data-i18n="footer.home">Home</a>
         <a href="/privacy/" data-i18n="footer.privacy">Privacy</a>
         <a href="/impressum/">Impressum</a>
         <a href="/licenses/" data-i18n="footer.licenses">Open-source licenses</a>
@@ -294,5 +294,20 @@ document.addEventListener('DOMContentLoaded', () => {
 <script data-goatcounter="https://veriatax.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 <!-- /gemeinsam:statistik -->
+<!-- gemeinsam:sprachlinks -->
+<script>
+(function () {
+    function links() {
+        var de = document.documentElement.lang === 'de';
+        document.querySelectorAll('a[data-href-de]').forEach(function (a) {
+            if (!a.hasAttribute('data-href-en')) a.setAttribute('data-href-en', a.getAttribute('href'));
+            a.setAttribute('href', a.getAttribute(de ? 'data-href-de' : 'data-href-en'));
+        });
+    }
+    new MutationObserver(links).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    document.addEventListener('DOMContentLoaded', links);
+})();
+</script>
+<!-- /gemeinsam:sprachlinks -->
 </body>
 </html>
