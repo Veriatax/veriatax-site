@@ -15,6 +15,7 @@
 // Benoetigt nur Node.js (ab Version 18), keine Pakete.
 
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -65,12 +66,15 @@ const TEXTE = {
 };
 
 // Schriften vom eigenen Server (SIL OFL 1.1, Lizenztexte in fonts/)
-const SCHRIFTEN = [['Rajdhani', 'rajdhani', [400, 500, 600, 700]], ['Exo 2', 'exo-2', [300, 400, 500, 600, 700]]];
+// Exo 2 als variable Schrift: eine Datei je Zeichensatz fuer alle Staerken (Fontsource, @fontsource-variable/exo-2)
+const SCHRIFTEN = [['Rajdhani', 'rajdhani', [400, 500, 600, 700]], ['Exo 2', 'exo-2', ['100 900']]];
+const schriftDatei = (ordner, sub, w) => `${ordner}-${sub}-${String(w).includes(' ') ? 'wght' : w}-normal.woff2`;
 const UNICODE = {
   'latin-ext': 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF',
   'latin': 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD',
 };
-const VORLADEN = ['exo-2-latin-400-normal.woff2', 'rajdhani-latin-700-normal.woff2'];
+const VORLADEN = ['exo-2-latin-wght-normal.woff2', 'rajdhani-latin-700-normal.woff2'];
+const SCHRIFT_DATEIEN = SCHRIFTEN.flatMap(([, ordner, staerken]) => staerken.flatMap(w => ['latin-ext', 'latin'].map(sub => schriftDatei(ordner, sub, w))));
 
 // ---------------------------------------------------------------- Bausteine
 // Jeder Baustein bekommt { p: Pfad zur Wurzel, schalter: Set } und liefert Zeilen.
@@ -116,9 +120,9 @@ const BAUSTEINE = {
       '        </a>',
       '        <nav class="nav-links" id="navLinks">',
       ...NAVIGATION.map(([z, k, t]) => `            <a href="${ziel(z)}"${start ? '' : deLink(z)} class="nav-link"${klick(z)}${i18n(k)}>${t}</a>`),
-      `            <button class="lang-toggle" id="langToggle" onclick="toggleLang()" title="Sprache / Language">${lang === 'de' ? 'EN' : 'DE'}</button>`,
+      `            <button type="button" class="lang-toggle" id="langToggle" onclick="toggleLang()" title="Sprache / Language">${lang === 'de' ? 'EN' : 'DE'}</button>`,
       '        </nav>',
-      `        <button class="nav-toggle" id="navToggle" aria-label="${lang === 'de' ? 'Menü' : 'Menu'}" aria-expanded="false" aria-controls="navLinks">`,
+      `        <button type="button" class="nav-toggle" id="navToggle" aria-label="${lang === 'de' ? 'Menü' : 'Menu'}" aria-expanded="false" aria-controls="navLinks">`,
       '            <span></span><span></span><span></span>',
       '        </button>',
       '    </div>',
@@ -195,6 +199,15 @@ const BAUSTEINE = {
     ];
   },
 
+  // Wer im System „Bewegung reduzieren“ eingestellt hat, bekommt keine Animationen und Uebergaenge
+  'bewegung-css'() {
+    return [
+      '@media (prefers-reduced-motion: reduce) {',
+      '    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }',
+      '}',
+    ];
+  },
+
   'sprunglink-css'() {
     return [
       '.skip-link { position: absolute; left: 12px; top: -60px; z-index: 10000; padding: 10px 18px; border-radius: 8px; background: #f0a030; color: #0a0a0a; font-size: 14px; font-weight: 700; text-decoration: none; transition: top 0.2s ease; }',
@@ -206,7 +219,7 @@ const BAUSTEINE = {
   schriften({ p }) {
     const z = [];
     for (const [fam, ordner, staerken] of SCHRIFTEN) for (const w of staerken) for (const sub of ['latin-ext', 'latin']) {
-      z.push(`@font-face{font-family:'${fam}';font-style:normal;font-display:swap;font-weight:${w};src:url(${p}fonts/${ordner}-${sub}-${w}-normal.woff2) format('woff2');unicode-range:${UNICODE[sub]}}`);
+      z.push(`@font-face{font-family:'${fam}';font-style:normal;font-display:swap;font-weight:${w};src:url(${p}fonts/${schriftDatei(ordner, sub, w)}) format('woff2');unicode-range:${UNICODE[sub]}}`);
     }
     return z;
   },
@@ -230,14 +243,15 @@ const BAUSTEINE = {
 // die Uebersicht (music/), der Musikbereich der Startseite und die Sitemap.
 
 const fehler = [];
+for (const f of [...SCHRIFT_DATEIEN, ...VORLADEN]) if (!fs.existsSync(path.join(ROOT, 'fonts', f))) fehler.push(`Schrift fehlt: fonts/${f}`);
 const MUSIK = JSON.parse(fs.readFileSync(path.join(ROOT, '_src/musik.json'), 'utf8'));
 for (const s of MUSIK) {
   for (const f of ['slug', 'titel', 'titelZusatz', 'datum', 'genre', 'text']) if (!s[f]) fehler.push(`musik.json: "${s.slug || '?'}" ohne ${f}`);
   if (s.titelZusatz && typeof s.titelZusatz !== 'string' && !(s.titelZusatz.de && s.titelZusatz.en)) fehler.push(`musik.json: "${s.slug}" titelZusatz braucht de und en`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s.datum || '')) fehler.push(`musik.json: "${s.slug}" Datum bitte als JJJJ-MM-TT`);
   if (!s.spotify && !s.vormerken) fehler.push(`musik.json: "${s.slug}" braucht "spotify" oder "vormerken"`);
-  for (const b of [`images/${s.slug}.jpg`, `images/thumbs/${s.slug}.jpg`, `images/share/${s.slug}.jpg`]) {
-    if (!fs.existsSync(path.join(ROOT, b))) fehler.push(`musik.json: Bild fehlt: ${b}`);
+  for (const b of [`images/${s.slug}.jpg`, `images/${s.slug}.webp`, `images/${s.slug}-400.webp`, `images/thumbs/${s.slug}.webp`, `images/share/${s.slug}.jpg`]) {
+    if (!fs.existsSync(path.join(ROOT, b))) fehler.push(`musik.json: Bild fehlt: ${b} (erzeugen mit python3 _src/bilder.py)`);
   }
 }
 // neueste zuerst; bei gleichem Datum gilt die Reihenfolge in der Datei
@@ -298,7 +312,7 @@ function songseite(s) {
   const vorne = (s.aehnlich || []).filter(x => x !== s.slug && SONGS.some(o => o.slug === x));
   const rest = SONGS.map(o => o.slug).filter(x => x !== s.slug && !vorne.includes(x));
   const mehr = [...vorne, ...rest].map(x => SONGS.find(o => o.slug === x)).map(o =>
-    `            <a href="../${o.slug}/" class="more-item"><img src="../../images/thumbs/${o.slug}.jpg" alt="" width="48" height="48" loading="lazy"><span>${html(o.titel)}</span></a>`);
+    `            <a href="../${o.slug}/" class="more-item"><img src="../../images/thumbs/${o.slug}.webp" alt="" width="48" height="48" loading="lazy"><span>${html(o.titel)}</span></a>`);
   const ld = {
     '@context': 'https://schema.org', '@type': 'MusicRecording', name: s.titel,
     url: `https://veriatax.com/music/${s.slug}/`, image: `https://veriatax.com/images/${s.slug}.jpg`,
@@ -320,7 +334,7 @@ function uebersicht() {
   };
   const karten = SONGS.map((s, i) => [
     `        <a class="release-card" href="${s.slug}/">`,
-    `            <img src="../images/${s.slug}.jpg" alt="" width="600" height="600"${i === 0 ? ' fetchpriority="high"' : i < 4 ? '' : ' loading="lazy"'}>`,
+    `            <img src="../images/${s.slug}-400.webp" alt="" width="400" height="400"${i === 0 ? ' fetchpriority="high"' : i < 4 ? '' : ' loading="lazy"'}>`,
     `            <span class="release-title">${html(s.titel)}</span>`,
     `            <span class="release-genre" data-i18n="g.${s.slug}">${html(s.genre.en)}</span>`,
     `            <span class="release-date" data-i18n="d.${s.slug}">${html(s.vormerken ? 'Out ' + datumText(s.datum, 'en') : datumText(s.datum, 'en'))}</span>`,
@@ -348,7 +362,7 @@ Object.assign(BAUSTEINE, {
     gross.forEach((s, i) => z.push(
       `    <a class="music-card-featured glass" href="music/${s.slug}/">`,
       '        <div class="music-cover">',
-      `            <img src="${p}images/${s.slug}.jpg" alt="${html(s.titel)}" width="600" height="600" loading="lazy">`,
+      `            <img src="${p}images/${s.slug}-400.webp" alt="${html(s.titel)}" width="400" height="400" loading="lazy">`,
       '            <div class="music-cover-play">&#9654;</div>',
       '        </div>',
       '        <div class="music-info">',
@@ -363,7 +377,7 @@ Object.assign(BAUSTEINE, {
     z.push('</div>', '', '<!-- Weitere Releases -->', '<h3 class="music-grid-heading" data-i18n="music.more">More Releases</h3>', '<div class="music-grid">');
     for (const s of klein) z.push(
       `    <a class="music-card-compact glass" href="music/${s.slug}/">`,
-      `        <img src="${p}images/thumbs/${s.slug}.jpg" alt="${html(s.titel)}" class="music-thumb" width="200" height="200" loading="lazy">`,
+      `        <img src="${p}images/thumbs/${s.slug}.webp" alt="${html(s.titel)}" class="music-thumb" width="144" height="144" loading="lazy">`,
       '        <div class="music-card-text">',
       `            <h4>${html(s.titel)}</h4>`,
       `            <p data-i18n="m.${s.slug}.genre">${html(s.genre.en)}</p>`,
@@ -508,6 +522,7 @@ function bausteineEinsetzen(text, datei, lang = 'en') {
   if (offen !== 0) fehler.push(`${path.relative(ROOT, datei)}: Markierung ohne Gegenstueck`);
   if (/\/gemeinsam:[a-z-]+ (?!-->|\*\/)/.test(neu)) fehler.push(`${path.relative(ROOT, datei)}: Schlussmarkierung bitte ohne Schalter, z. B. <!-- /gemeinsam:fusszeile -->`);
   if (DEUTSCH.includes(pfad) && !neu.includes('gemeinsam:sprache')) fehler.push(`${path.relative(ROOT, datei)}: Baustein "sprache" fehlt`);
+  if (neu.includes('gemeinsam:menue-css') && !neu.includes('gemeinsam:bewegung-css')) fehler.push(`${path.relative(ROOT, datei)}: Baustein "bewegung-css" fehlt`);
   if (neu.includes('data-href-de=') && !neu.includes('gemeinsam:sprachlinks')) fehler.push(`${path.relative(ROOT, datei)}: Baustein "sprachlinks" fehlt`);
   return neu;
 }
@@ -672,6 +687,27 @@ if (!fehler.length) {
     const de = path.join(ROOT, 'de', ...z.split('/').filter(Boolean), 'index.html');
     const enText = ergebnis.get(en) || fs.readFileSync(en, 'utf8');
     ergebnis.set(de, deutscheFassung(enText, en, de, i18nJs));
+  }
+  // Versionsnummern fuer CSS und JS: ?v= ist ein Pruefwert des Inhalts. So holen Browser nach
+  // jeder Aenderung die neue Datei, ohne dass jemand die Nummer von Hand erhoehen muss.
+  const inhalt = d => ergebnis.get(d) ?? fs.readFileSync(d, 'utf8');
+  const versionen = new Map();
+  const version = rel => {
+    if (!versionen.has(rel)) {
+      const d = path.join(ROOT, rel);
+      versionen.set(rel, fs.existsSync(d) ? createHash('sha256').update(inhalt(d)).digest('hex').slice(0, 10) : null);
+    }
+    return versionen.get(rel);
+  };
+  for (const datei of [...ergebnis.keys(), ...dateien()]) {
+    if (!datei.endsWith('.html')) continue;
+    const t = inhalt(datei);
+    const neu = t.replace(/(\s(?:href|src)="[^"?#]*?)((?:css|js)\/[\w.-]+\.(?:css|js))\?v=[^"]*"/g, (g, vorne, rel) => {
+      const h = version(rel);
+      if (!h) { fehler.push(`${path.relative(ROOT, datei)}: ${rel} gibt es nicht`); return g; }
+      return `${vorne}${rel}?v=${h}"`;
+    });
+    if (neu !== t) ergebnis.set(datei, neu);
   }
 }
 

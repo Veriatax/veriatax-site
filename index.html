@@ -47,10 +47,10 @@
     <!-- /gemeinsam:sprache -->
 
     <!-- gemeinsam:schriften-vorladen -->
-    <link rel="preload" href="fonts/exo-2-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/exo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/rajdhani-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <!-- /gemeinsam:schriften-vorladen -->
-    <link rel="stylesheet" href="css/style.css?v=20261214">
+    <link rel="stylesheet" href="css/style.css?v=8602eaac9b">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -115,9 +115,9 @@
                 <a href="#music" class="nav-link" data-i18n="nav.music">Music</a>
                 <a href="#tools" class="nav-link">Tools</a>
                 <a href="#about" class="nav-link" data-i18n="nav.about">About</a>
-                <button class="lang-toggle" id="langToggle" onclick="toggleLang()" title="Sprache / Language">DE</button>
+                <button type="button" class="lang-toggle" id="langToggle" onclick="toggleLang()" title="Sprache / Language">DE</button>
             </nav>
-            <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
                 <span></span><span></span><span></span>
             </button>
         </div>
@@ -223,7 +223,7 @@
             <div class="music-featured">
                 <a class="music-card-featured glass" href="music/lost-in-the-neon/">
                     <div class="music-cover">
-                        <img src="images/lost-in-the-neon.jpg" alt="Lost in the Neon" width="600" height="600" loading="lazy">
+                        <img src="images/lost-in-the-neon-400.webp" alt="Lost in the Neon" width="400" height="400" loading="lazy">
                         <div class="music-cover-play">&#9654;</div>
                     </div>
                     <div class="music-info">
@@ -236,7 +236,7 @@
                 </a>
                 <a class="music-card-featured glass" href="music/still-we-move/">
                     <div class="music-cover">
-                        <img src="images/still-we-move.jpg" alt="Still We Move" width="600" height="600" loading="lazy">
+                        <img src="images/still-we-move-400.webp" alt="Still We Move" width="400" height="400" loading="lazy">
                         <div class="music-cover-play">&#9654;</div>
                     </div>
                     <div class="music-info">
@@ -253,7 +253,7 @@
             <h3 class="music-grid-heading" data-i18n="music.more">More Releases</h3>
             <div class="music-grid">
                 <a class="music-card-compact glass" href="music/dream-higher/">
-                    <img src="images/thumbs/dream-higher.jpg" alt="Dream Higher" class="music-thumb" width="200" height="200" loading="lazy">
+                    <img src="images/thumbs/dream-higher.webp" alt="Dream Higher" class="music-thumb" width="144" height="144" loading="lazy">
                     <div class="music-card-text">
                         <h4>Dream Higher</h4>
                         <p data-i18n="m.dream-higher.genre">Uplifting House / Melodic EDM</p>
@@ -261,7 +261,7 @@
                     <span class="music-card-arrow">&rarr;</span>
                 </a>
                 <a class="music-card-compact glass" href="music/wherever-i-go/">
-                    <img src="images/thumbs/wherever-i-go.jpg" alt="Wherever I Go" class="music-thumb" width="200" height="200" loading="lazy">
+                    <img src="images/thumbs/wherever-i-go.webp" alt="Wherever I Go" class="music-thumb" width="144" height="144" loading="lazy">
                     <div class="music-card-text">
                         <h4>Wherever I Go</h4>
                         <p data-i18n="m.wherever-i-go.genre">Melodic EDM / Travel Anthem</p>
@@ -269,7 +269,7 @@
                     <span class="music-card-arrow">&rarr;</span>
                 </a>
                 <a class="music-card-compact glass" href="music/what-never-fades/">
-                    <img src="images/thumbs/what-never-fades.jpg" alt="What Never Fades" class="music-thumb" width="200" height="200" loading="lazy">
+                    <img src="images/thumbs/what-never-fades.webp" alt="What Never Fades" class="music-thumb" width="144" height="144" loading="lazy">
                     <div class="music-card-text">
                         <h4>What Never Fades</h4>
                         <p data-i18n="m.what-never-fades.genre">Cinematic Chill / Reflective Ballad</p>
@@ -277,7 +277,7 @@
                     <span class="music-card-arrow">&rarr;</span>
                 </a>
                 <a class="music-card-compact glass" href="music/unshaken/">
-                    <img src="images/thumbs/unshaken.jpg" alt="Unshaken" class="music-thumb" width="200" height="200" loading="lazy">
+                    <img src="images/thumbs/unshaken.webp" alt="Unshaken" class="music-thumb" width="144" height="144" loading="lazy">
                     <div class="music-card-text">
                         <h4>Unshaken</h4>
                         <p data-i18n="m.unshaken.genre">Anthemic EDM / Uplifting House</p>
@@ -351,7 +351,7 @@
             <div class="about-layout">
                 <div class="about-text glass">
                     <div class="about-logo-badge">
-                        <img src="images/logo.png" alt="Veriatax Interactive" class="about-logo-img">
+                        <img src="images/logo-160.webp" alt="Veriatax Interactive" class="about-logo-img" width="80" height="80" loading="lazy">
                     </div>
                     <h3 data-i18n="about.heading">One Person. Many Passions.</h3>
                     <p><span data-i18n="about.p1">Veriatax Interactive is an independent creative studio based in Germany, founded by Sven Laschke. What started as a game development project has grown into a multi-discipline brand spanning mobile games, electronic music production, and software tools.</span></p>
@@ -445,8 +445,8 @@
         </div>
     </footer>
 
-    <script src="js/i18n.js?v=20261214"></script>
-    <script src="js/script.js?v=20261129b"></script>
+    <script src="js/i18n.js?v=87e87ab525"></script>
+    <script src="js/script.js?v=fd5d93f54d"></script>
 <!-- gemeinsam:statistik -->
 <script data-goatcounter="https://veriatax.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>

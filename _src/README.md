@@ -45,8 +45,9 @@ Alles außerhalb gehört der Seite selbst und wird nie angefasst.
 | `fusszeile` | Fußzeile mit Rechtlichem und Social-Links | alle Unterseiten (404: `ohne-social flach`) |
 | `fusszeile-css` | Aussehen der Fußzeile | alle Unterseiten |
 | `menue-css` | Handy-Menü wie auf der Startseite | alle Unterseiten |
+| `bewegung-css` | keine Animationen, wenn im System „Bewegung reduzieren“ an ist | alle Unterseiten (direkt nach `menue-css`) |
 | `sprunglink-css` | „Zum Inhalt springen“ | alle Unterseiten |
-| `schriften` | Schriften Rajdhani und Exo 2 vom eigenen Server | alle Unterseiten und `css/style.css` |
+| `schriften` | Schriften Rajdhani und Exo 2 (variabel, eine Datei für alle Stärken) vom eigenen Server | alle Unterseiten und `css/style.css` |
 | `schriften-vorladen` | die zwei wichtigsten Schriftdateien früh laden | alle Seiten |
 | `texte` | gemeinsame deutsche und englische Texte (Menü, Fußzeile) | alle Unterseiten |
 | `statistik` | GoatCounter | alle Seiten |
@@ -54,6 +55,8 @@ Alles außerhalb gehört der Seite selbst und wird nie angefasst.
 Schalter stehen hinter dem Namen, zum Beispiel `<!-- gemeinsam:fusszeile ohne-social flach -->`.
 
 Die Startseite holt ihre Texte weiter aus `js/i18n.js`. Das Jahr in der Fußzeile setzt das Skript bei jedem Lauf neu.
+
+Versionsnummern wie `css/style.css?v=…` setzt das Skript selbst: Sie sind ein Prüfwert des Dateiinhalts und ändern sich nur, wenn sich die Datei ändert. Nicht von Hand ändern.
 
 Weitere Bausteine für die Musik: `musik-startseite` (Startseite), `musik-texte de`/`musik-texte en` (in `js/i18n.js`) und `zahlen` („Über uns“).
 
@@ -72,10 +75,15 @@ Alle Songs stehen in `_src/musik.json`. Daraus erzeugt das Skript:
 
 ### Neuen Song hinzufügen
 
-1. Drei Bilder ablegen (Dateiname = slug):
-   - `images/<slug>.jpg`, Cover 600 × 600
-   - `images/thumbs/<slug>.jpg`, Cover 200 × 200
-   - `images/share/<slug>.jpg`, Vorschaubild 1200 × 630
+1. Bilder aus dem Original-Cover erzeugen (Python 3 mit Pillow und numpy):
+
+   ```
+   python3 _src/bilder.py <slug> <cover-datei>
+   ```
+
+   Das schreibt `images/<slug>.jpg` (600 px, für Suchmaschinen), `images/<slug>.webp` (600 px, Songseite),
+   `images/<slug>-400.webp` (Karten auf Start- und Musikseite), `images/thumbs/<slug>.webp` (144 px)
+   und `images/share/<slug>.jpg` (1200 × 630, Vorschau beim Teilen). Der Build meldet, wenn eines fehlt.
 2. In `_src/musik.json` einen Eintrag ergänzen. Die Reihenfolge in der Datei ist egal, sortiert wird nach Datum:
 
    ```json
