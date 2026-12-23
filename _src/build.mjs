@@ -470,9 +470,9 @@ const META_DE = {
   },
   'games/flame-leap-lion/': {
     title: 'Flame Leap Lion: Circus Run – kostenloses Ein-Tipp-Arcade-Spiel',
-    description: 'Tippe, damit dein Zirkuslöwe durch lodernde Feuerringe springt. Kostenloses Ein-Tipp-Arcade-Spiel für Android mit sechs Charakteren, drei Schwierigkeitsgraden, weltweiten Bestenlisten, täglichen Herausforderungen, Power-Ups und Boss-Ringen.',
+    description: 'Tippe, damit dein Zirkuslöwe durch lodernde Feuerringe springt. Kostenloses Ein-Tipp-Arcade-Spiel für Android mit sieben Charakteren, drei Schwierigkeitsgraden, weltweiten Bestenlisten, täglichen Herausforderungen, Power-Ups und Boss-Ringen.',
     ogTitle: 'Flame Leap Lion: Circus Run – kostenloses Ein-Tipp-Arcade-Spiel',
-    ogDescription: 'Tippe und spring durch lodernde Feuerringe. Sechs Charaktere, weltweite Bestenlisten, tägliche Herausforderungen, Power-Ups und Boss-Ringe – kostenlos bei Google Play.',
+    ogDescription: 'Tippe und spring durch lodernde Feuerringe. Sieben Charaktere, weltweite Bestenlisten, tägliche Herausforderungen, Power-Ups und Boss-Ringe – kostenlos bei Google Play.',
     videoDescription: 'Spielszenen vom Hauptmenü über Feuerringe und Kombos bis zum neuen Highscore.',
   },
   'games/mindforge/': {
