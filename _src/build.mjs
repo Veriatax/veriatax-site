@@ -415,7 +415,7 @@ const SITEMAP = [
   ['music/', null, '0.8'],
   ['privacy/', '2026-12-28', '0.4'],
   ['licenses/', '2026-11-27', '0.3'],
-  ['impressum/', '2026-11-27', '0.4'],
+  ['impressum/', '2026-12-29', '0.4'],
 ];
 function sitemap() {
   const max = (...d) => d.filter(Boolean).sort().pop();
