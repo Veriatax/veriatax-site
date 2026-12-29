@@ -12,7 +12,7 @@ const translations = {
         // Hero
         "hero.badge": "Unabhängiges Studio · Deutschland",
         "hero.tagline": "Spiele · Musik · Tools",
-        "hero.desc": "Mobile Spiele entwickeln, elektronische Musik produzieren und datenschutzfreundliche Tools bauen — alles aus einem Ein-Mann-Indie-Studio in Deutschland.",
+        "hero.desc": "Mobile Spiele entwickeln, elektronische Musik produzieren und praktische Tools bauen — alles aus einem Ein-Mann-Indie-Studio in Deutschland.",
         "hero.cta1": "Spiele entdecken",
         "hero.cta2": "Musik hören",
         "hero.cta3": "Tools ansehen",
@@ -60,8 +60,8 @@ const translations = {
 
         // Tools
         "tools.title": "Tools",
-        "tools.subtitle": "Nützliche Apps — ohne Tracking, ohne Werbung",
-        "tools.desc": "Weitere privatsphärefreundliche Apps und Web-Tools sind in Planung. Gleiches Prinzip wie bei Meter Scout: kein Tracking, keine Werbung, einfach nützliche Software.",
+        "tools.subtitle": "Praktische Apps für den Alltag",
+        "tools.desc": "Weitere Apps und Web-Tools sind in Planung. Gleiches Prinzip wie bei Meter Scout: eine Aufgabe, einfach und übersichtlich gelöst.",
         "tools.more": "Weitere Tools",
         "ms.genre": "Zählerstände & Abschlag-Check",
         "ms.desc": "Zählerstände für Strom, Gas, Wasser und Wärme erfassen und sehen, ob dein Abschlag bis zur Jahresabrechnung reicht. Offline, ohne Konto und ohne Werbung.",
@@ -103,7 +103,7 @@ const translations = {
 
         "hero.badge": "Independent Studio · Germany",
         "hero.tagline": "Games · Music · Tools",
-        "hero.desc": "Crafting mobile games, producing electronic music, and building privacy-focused tools — all from a one-person indie studio in Germany.",
+        "hero.desc": "Crafting mobile games, producing electronic music, and building practical tools — all from a one-person indie studio in Germany.",
         "hero.cta1": "Explore Games",
         "hero.cta2": "Listen to Music",
         "hero.cta3": "Discover Tools",
@@ -148,8 +148,8 @@ const translations = {
         /* /gemeinsam:musik-texte */
 
         "tools.title": "Tools",
-        "tools.subtitle": "Useful apps — no tracking, no ads",
-        "tools.desc": "More privacy-respecting apps and web tools are in the works. Same principle as Meter Scout: no tracking, no ads, just useful software.",
+        "tools.subtitle": "Practical apps for everyday life",
+        "tools.desc": "More apps and web tools are in the works. Same principle as Meter Scout: one job, done simply and clearly.",
         "tools.more": "More Tools",
         "ms.genre": "Meter Readings & Bill Check",
         "ms.desc": "Record electricity, gas, water and heat readings and see whether your monthly payments will cover the annual bill. Offline, no account, no ads.",
