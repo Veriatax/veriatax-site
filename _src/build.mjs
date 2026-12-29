@@ -464,9 +464,9 @@ const hatDeutsch = z => DEUTSCH.includes(z.replace(/#.*$/, ''));
 const META_DE = {
   '': {
     title: 'Veriatax Interactive – Spiele · Musik · Tools',
-    description: 'Veriatax Interactive entwickelt Handyspiele, produziert elektronische Musik und baut datenschutzfreundliche Tools. Entdecke Flame Leap Lion, MindForge und unsere Musik.',
+    description: 'Veriatax Interactive entwickelt Handyspiele, produziert elektronische Musik und baut praktische Tools. Entdecke Flame Leap Lion, MindForge und unsere Musik.',
     ogTitle: 'Veriatax Interactive – Spiele · Musik · Tools',
-    ogDescription: 'Unabhängiges Studio aus Deutschland: Handyspiele, elektronische Musik und datenschutzfreundliche Tools.',
+    ogDescription: 'Unabhängiges Studio aus Deutschland: Handyspiele, elektronische Musik und praktische Tools.',
   },
   'games/flame-leap-lion/': {
     title: 'Flame Leap Lion: Circus Run – kostenloses Ein-Tipp-Arcade-Spiel',
