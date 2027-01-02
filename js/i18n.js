@@ -66,7 +66,7 @@ const translations = {
         "ms.genre": "Zählerstände & Abschlag-Check",
         "ms.desc": "Zählerstände für Strom, Gas, Wasser und Wärme erfassen und sehen, ob dein Abschlag bis zur Jahresabrechnung reicht. Offline, ohne Konto und ohne Werbung.",
         "ms.tag1": "Abschlag-Check",
-        "ms.cta": "Details ansehen →",
+        "ms.cta": "Jetzt auf Google Play →",
         "tools.soon": "In Planung",
 
         // About
@@ -154,7 +154,7 @@ const translations = {
         "ms.genre": "Meter Readings & Bill Check",
         "ms.desc": "Record electricity, gas, water and heat readings and see whether your monthly payments will cover the annual bill. Offline, no account, no ads.",
         "ms.tag1": "Bill Check",
-        "ms.cta": "View Details →",
+        "ms.cta": "Get it on Google Play →",
         "tools.soon": "In Planning",
 
         "about.title": "About",

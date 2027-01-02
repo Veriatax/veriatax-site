@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Meter Scout – Meter Readings &amp; Bill Check">
     <meta property="og:description" content="Track meter readings and see whether your payments will cover your bill. Offline, no account, no ads.">
-    <meta property="og:image" content="https://veriatax.com/images/ms/og-card.jpg">
+    <meta property="og:image" content="https://veriatax.com/images/ms/og-card-v104.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:url" content="https://veriatax.com/tools/meter-scout/">
@@ -47,10 +47,11 @@
   "@type": "SoftwareApplication",
   "name": "Meter Scout",
   "url": "https://veriatax.com/tools/meter-scout/",
-  "image": "https://veriatax.com/images/ms/og-card.jpg",
+  "image": "https://veriatax.com/images/ms/og-card-v104.jpg",
   "description": "Android app for recording meter readings for electricity, gas, water and heat, with a bill check that estimates whether your monthly payments will cover the bill.",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Android",
+  "installUrl": "https://play.google.com/store/apps/details?id=com.veriatax.meterscout",
   "inLanguage": [
     "de",
     "en"
@@ -66,13 +67,14 @@
     "priceCurrency": "EUR"
   },
   "screenshot": [
-    "https://veriatax.com/images/ms/store-1-check.jpg",
-    "https://veriatax.com/images/ms/store-2-reading.jpg",
-    "https://veriatax.com/images/ms/store-3-usage.jpg",
-    "https://veriatax.com/images/ms/store-4-meters.jpg",
-    "https://veriatax.com/images/ms/store-5-comparison.jpg",
-    "https://veriatax.com/images/ms/store-6-totals.jpg",
-    "https://veriatax.com/images/ms/store-7-solar.jpg"
+    "https://veriatax.com/images/ms/v104-1-check.jpg",
+    "https://veriatax.com/images/ms/v104-2-meters.jpg",
+    "https://veriatax.com/images/ms/v104-3-water.jpg",
+    "https://veriatax.com/images/ms/v104-4-usage.jpg",
+    "https://veriatax.com/images/ms/v104-5-plan.jpg",
+    "https://veriatax.com/images/ms/v104-6-bonus.jpg",
+    "https://veriatax.com/images/ms/v104-7-totals.jpg",
+    "https://veriatax.com/images/ms/v104-8-solar.jpg"
   ]
 }
     </script>
@@ -197,7 +199,7 @@
             background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
             color: var(--text-muted);
         }
-        .badge.dev { background: rgba(240,160,48,0.1); border-color: rgba(240,160,48,0.2); color: #f0a030; }
+        .badge.live { background: rgba(29,185,84,0.1); border-color: rgba(29,185,84,0.2); color: #1db954; }
 
         .subtitle {
             font-family: 'Rajdhani', sans-serif; font-size: clamp(18px,2.5vw,24px);
@@ -222,6 +224,7 @@
             font-size: 15px; color: var(--text-dim); margin-bottom: 20px;
         }
         .cta-end .play-btn { justify-content: center; }
+        .cta-end .play-btn, .cta-end .cta-alt { margin: 6px 4px; }
         .cta-alt {
             display: inline-flex; align-items: center; gap: 8px;
             padding: 13px 28px; border-radius: 10px;
@@ -234,7 +237,7 @@
             transform: translateY(-2px); text-decoration: none;
         }
         @media (max-width: 640px) {
-            .cta-end .play-btn, .cta-alt { width: 100%; }
+            .cta-end .play-btn, .cta-end .cta-alt { width: 100%; margin: 6px 0; }
         }
 
         .features {
@@ -400,7 +403,7 @@
             <p class="desc" data-i18n="desc">Enter your meter readings, tariff and agreed monthly payments. Meter Scout estimates the total, shows how much you may owe or get back, and suggests an adjustment to your remaining payments.</p>
 
             <div class="badge-row">
-                <span class="badge dev" data-i18n="status">In Development</span>
+                <span class="badge live" data-i18n="status">Available Now</span>
                 <span class="badge">Android</span>
                 <span class="badge" data-i18n="b.free">Free + one-time Pro</span>
                 <span class="badge" data-i18n="b.offline">Works offline</span>
@@ -408,33 +411,34 @@
                 <span class="badge" data-i18n="b.lang">German & English</span>
             </div>
 
-            <span class="play-btn" style="opacity:0.7;cursor:default">
-                <span data-i18n="cta">Coming Soon on Google Play</span>
-            </span>
-            <p class="hero-note" data-i18n="heroNote">Currently in testing. Free version: up to three meters at one property.</p>
+            <a href="https://play.google.com/store/apps/details?id=com.veriatax.meterscout" class="play-btn" target="_blank" rel="noopener">
+                <span data-i18n="cta">▶ Get it on Google Play</span>
+            </a>
+            <p class="hero-note" data-i18n="heroNote">Free version: up to three meters at one property.</p>
         </div>
 
         <div class="phone-frame">
-            <img src="../../images/ms/shot-1-check.webp"
-                 data-src-en="../../images/ms/shot-1-check.webp"
-                 data-src-de="../../images/ms/shot-1-check-de.webp"
-                 data-alt-en="Bill check showing an expected amount due of €54.41 and a suggested payment increase"
-                 data-alt-de="Abschlag-Check mit erwarteter Nachzahlung von 54,41 € und Vorschlag zur Abschlagserhöhung"
-                 alt="Bill check showing an expected amount due of €54.41 and a suggested payment increase"
-                 width="540" height="1200" fetchpriority="high">
+            <img src="../../images/ms/v104-hero.webp"
+                 data-src-en="../../images/ms/v104-hero.webp"
+                 data-src-de="../../images/ms/v104-hero-de.webp"
+                 data-alt-en="Bill check showing an estimated amount due of €106.72 and a suggested payment increase"
+                 data-alt-de="Abschlag-Check mit voraussichtlicher Nachzahlung von 106,72 € und Vorschlag zur Abschlagserhöhung"
+                 alt="Bill check showing an estimated amount due of €106.72 and a suggested payment increase"
+                 width="540" height="912" fetchpriority="high">
         </div>
     </div>
 
     <div class="shots">
         <h2 data-i18n="shots">Screenshots</h2>
         <div class="shots-scroll">
-            <div class="shot" tabindex="0" role="button" aria-label="Bill check: will your payments cover the bill?" data-alt-en="Bill check: will your payments cover the bill?" data-alt-de="Abschlag-Check: Reicht dein Abschlag?"><img src="../../images/ms/store-1-check.webp" data-src-en="../../images/ms/store-1-check.webp" data-src-de="../../images/ms/store-1-check-de.webp" data-alt-en="Bill check: will your payments cover the bill?" data-alt-de="Abschlag-Check: Reicht dein Abschlag?" alt="Bill check: will your payments cover the bill?" width="540" height="960" loading="lazy"></div>
-            <div class="shot" tabindex="0" role="button" aria-label="Logging a reading and seeing its cost" data-alt-en="Logging a reading and seeing its cost" data-alt-de="Zählerstand eintragen und Kosten sehen"><img src="../../images/ms/store-2-reading.webp" data-src-en="../../images/ms/store-2-reading.webp" data-src-de="../../images/ms/store-2-reading-de.webp" data-alt-en="Logging a reading and seeing its cost" data-alt-de="Zählerstand eintragen und Kosten sehen" alt="Logging a reading and seeing its cost" width="540" height="960" loading="lazy"></div>
-            <div class="shot" tabindex="0" role="button" aria-label="Monthly gas usage in the history" data-alt-en="Monthly gas usage in the history" data-alt-de="Monatlicher Gasverbrauch im Verlauf"><img src="../../images/ms/store-3-usage.webp" data-src-en="../../images/ms/store-3-usage.webp" data-src-de="../../images/ms/store-3-usage-de.webp" data-alt-en="Monthly gas usage in the history" data-alt-de="Monatlicher Gasverbrauch im Verlauf" alt="Monthly gas usage in the history" width="540" height="960" loading="lazy"></div>
-            <div class="shot" tabindex="0" role="button" aria-label="All meters at a glance in the dark theme" data-alt-en="All meters at a glance in the dark theme" data-alt-de="Alle Zähler auf einen Blick im dunklen Design"><img src="../../images/ms/store-4-meters.webp" data-src-en="../../images/ms/store-4-meters.webp" data-src-de="../../images/ms/store-4-meters-de.webp" data-alt-en="All meters at a glance in the dark theme" data-alt-de="Alle Zähler auf einen Blick im dunklen Design" alt="All meters at a glance in the dark theme" width="540" height="960" loading="lazy"></div>
-            <div class="shot" tabindex="0" role="button" aria-label="Pro: usage compared with the previous year" data-alt-en="Pro: usage compared with the previous year" data-alt-de="Pro: Verbrauch im Vergleich zum Vorjahr"><img src="../../images/ms/store-5-comparison.webp" data-src-en="../../images/ms/store-5-comparison.webp" data-src-de="../../images/ms/store-5-comparison-de.webp" data-alt-en="Pro: usage compared with the previous year" data-alt-de="Pro: Verbrauch im Vergleich zum Vorjahr" alt="Pro: usage compared with the previous year" width="540" height="960" loading="lazy"></div>
-            <div class="shot" tabindex="0" role="button" aria-label="Pro: total costs and cost per month" data-alt-en="Pro: total costs and cost per month" data-alt-de="Pro: Gesamtkosten und Kosten pro Monat"><img src="../../images/ms/store-6-totals.webp" data-src-en="../../images/ms/store-6-totals.webp" data-src-de="../../images/ms/store-6-totals-de.webp" data-alt-en="Pro: total costs and cost per month" data-alt-de="Pro: Gesamtkosten und Kosten pro Monat" alt="Pro: total costs and cost per month" width="540" height="960" loading="lazy"></div>
-            <div class="shot" tabindex="0" role="button" aria-label="Pro: estimated earnings from solar export" data-alt-en="Pro: estimated earnings from solar export" data-alt-de="Pro: geschätzter Erlös der PV-Einspeisung"><img src="../../images/ms/store-7-solar.webp" data-src-en="../../images/ms/store-7-solar.webp" data-src-de="../../images/ms/store-7-solar-de.webp" data-alt-en="Pro: estimated earnings from solar export" data-alt-de="Pro: geschätzter Erlös der PV-Einspeisung" alt="Pro: estimated earnings from solar export" width="540" height="960" loading="lazy"></div>
+            <div class="shot" tabindex="0" role="button" aria-label="Bill check: will your payments cover the bill?" data-alt-en="Bill check: will your payments cover the bill?" data-alt-de="Abschlag-Check: Reicht dein Abschlag?"><img src="../../images/ms/v104-1-check.webp" data-src-en="../../images/ms/v104-1-check.webp" data-src-de="../../images/ms/v104-1-check-de.webp" data-alt-en="Bill check: will your payments cover the bill?" data-alt-de="Abschlag-Check: Reicht dein Abschlag?" alt="Bill check: will your payments cover the bill?" width="540" height="960" loading="lazy"></div>
+            <div class="shot" tabindex="0" role="button" aria-label="All meters at a glance in the dark theme" data-alt-en="All meters at a glance in the dark theme" data-alt-de="Alle Zähler auf einen Blick im dunklen Design"><img src="../../images/ms/v104-2-meters.webp" data-src-en="../../images/ms/v104-2-meters.webp" data-src-de="../../images/ms/v104-2-meters-de.webp" data-alt-en="All meters at a glance in the dark theme" data-alt-de="Alle Zähler auf einen Blick im dunklen Design" alt="All meters at a glance in the dark theme" width="540" height="960" loading="lazy"></div>
+            <div class="shot" tabindex="0" role="button" aria-label="Pro: water use by room, split into hot and cold" data-alt-en="Pro: water use by room, split into hot and cold" data-alt-de="Pro: Wasserverbrauch je Raum, getrennt nach Warm- und Kaltwasser"><img src="../../images/ms/v104-3-water.webp" data-src-en="../../images/ms/v104-3-water.webp" data-src-de="../../images/ms/v104-3-water-de.webp" data-alt-en="Pro: water use by room, split into hot and cold" data-alt-de="Pro: Wasserverbrauch je Raum, getrennt nach Warm- und Kaltwasser" alt="Pro: water use by room, split into hot and cold" width="540" height="960" loading="lazy"></div>
+            <div class="shot" tabindex="0" role="button" aria-label="Monthly gas usage in the history" data-alt-en="Monthly gas usage in the history" data-alt-de="Monatlicher Gasverbrauch im Verlauf"><img src="../../images/ms/v104-4-usage.webp" data-src-en="../../images/ms/v104-4-usage.webp" data-src-de="../../images/ms/v104-4-usage-de.webp" data-alt-en="Monthly gas usage in the history" data-alt-de="Monatlicher Gasverbrauch im Verlauf" alt="Monthly gas usage in the history" width="540" height="960" loading="lazy"></div>
+            <div class="shot" tabindex="0" role="button" aria-label="Actual usage compared with the plan" data-alt-en="Actual usage compared with the plan" data-alt-de="Verbrauch im Vergleich zum Plan"><img src="../../images/ms/v104-5-plan.webp" data-src-en="../../images/ms/v104-5-plan.webp" data-src-de="../../images/ms/v104-5-plan-de.webp" data-alt-en="Actual usage compared with the plan" data-alt-de="Verbrauch im Vergleich zum Plan" alt="Actual usage compared with the plan" width="540" height="960" loading="lazy"></div>
+            <div class="shot" tabindex="0" role="button" aria-label="Bonuses and the effective cost" data-alt-en="Bonuses and the effective cost" data-alt-de="Boni und effektive Kosten"><img src="../../images/ms/v104-6-bonus.webp" data-src-en="../../images/ms/v104-6-bonus.webp" data-src-de="../../images/ms/v104-6-bonus-de.webp" data-alt-en="Bonuses and the effective cost" data-alt-de="Boni und effektive Kosten" alt="Bonuses and the effective cost" width="540" height="960" loading="lazy"></div>
+            <div class="shot" tabindex="0" role="button" aria-label="Pro: total costs and cost per month" data-alt-en="Pro: total costs and cost per month" data-alt-de="Pro: Gesamtkosten und Kosten pro Monat"><img src="../../images/ms/v104-7-totals.webp" data-src-en="../../images/ms/v104-7-totals.webp" data-src-de="../../images/ms/v104-7-totals-de.webp" data-alt-en="Pro: total costs and cost per month" data-alt-de="Pro: Gesamtkosten und Kosten pro Monat" alt="Pro: total costs and cost per month" width="540" height="960" loading="lazy"></div>
+            <div class="shot" tabindex="0" role="button" aria-label="Pro: estimated earnings from solar export" data-alt-en="Pro: estimated earnings from solar export" data-alt-de="Pro: geschätzter Erlös der PV-Einspeisung"><img src="../../images/ms/v104-8-solar.webp" data-src-en="../../images/ms/v104-8-solar.webp" data-src-de="../../images/ms/v104-8-solar-de.webp" data-alt-en="Pro: estimated earnings from solar export" data-alt-de="Pro: geschätzter Erlös der PV-Einspeisung" alt="Pro: estimated earnings from solar export" width="540" height="960" loading="lazy"></div>
         </div>
     </div>
 
@@ -442,27 +446,27 @@
         <div class="feature">
             <div class="feature-icon">💶</div>
             <h3 data-i18n="f1t">Bill check</h3>
-            <p data-i18n="f1d">Estimated costs for the billing period, the expected amount due or credit, and how much to adjust your remaining payments. Clearly marked as an estimate, not a bill.</p>
+            <p data-i18n="f1d">Estimated costs for the billing period, the expected amount due or credit, and how much to adjust your remaining payments. Includes bonuses from your contract. Clearly marked as an estimate, not a bill.</p>
         </div>
         <div class="feature">
             <div class="feature-icon">⚡</div>
             <h3 data-i18n="f2t">Electricity, gas, water, heat</h3>
-            <p data-i18n="f2d">Record any of them. Gas can be shown in m³ or in kWh using your calorific value and conversion factor.</p>
+            <p data-i18n="f2d">Record any of them. Label water meters by room, hot or cold, and enter drinking water and wastewater separately. Gas is shown in m³ or kWh.</p>
         </div>
         <div class="feature">
             <div class="feature-icon">📊</div>
             <h3 data-i18n="f3t">Usage history</h3>
-            <p data-i18n="f3d">Follow your consumption by day, month or year.</p>
+            <p data-i18n="f3d">Follow your consumption by day, month or year and compare it with the annual usage in your contract.</p>
         </div>
         <div class="feature">
             <div class="feature-icon">🔔</div>
             <h3 data-i18n="f4t">Reading reminder</h3>
-            <p data-i18n="f4d">An optional monthly reminder, scheduled as a local notification on your phone.</p>
+            <p data-i18n="f4d">An optional monthly reminder, scheduled as a local notification on your phone. With Pro, also for pending bonuses.</p>
         </div>
         <div class="feature">
             <div class="feature-icon">💾</div>
             <h3 data-i18n="f5t">Backup & export</h3>
-            <p data-i18n="f5d">Back up all data as a JSON file or export readings as CSV, and choose where they go via Android’s share menu.</p>
+            <p data-i18n="f5d">Back up all data as a JSON file, or import and export readings as CSV. You choose where files go via Android’s share menu.</p>
         </div>
         <div class="feature">
             <div class="feature-icon">🔒</div>
@@ -472,7 +476,7 @@
         <div class="feature">
             <div class="feature-icon">⭐</div>
             <h3 data-i18n="f7t">Pro as a one-time purchase</h3>
-            <p data-i18n="f7d">Check all your meters, manage several properties, use dual-rate electricity meters, compare usage with the previous year, see estimated solar export earnings and add the home screen widget. No subscription.</p>
+            <p data-i18n="f7d">Unlimited meters and properties, total costs, dual-rate meters, previous-year comparison, solar export and home screen widget. Plus calculators for hot water, garden water, heating and heat pumps. No subscription.</p>
         </div>
         <div class="feature">
             <div class="feature-icon">🌙</div>
@@ -487,7 +491,10 @@
     </div>
 
     <div class="cta-end">
-        <p data-i18n="end.line">Meter Scout is still in testing and will be available on Google Play soon.</p>
+        <p data-i18n="end.line">Free for up to three meters, no account required.</p>
+        <a href="https://play.google.com/store/apps/details?id=com.veriatax.meterscout" class="play-btn" target="_blank" rel="noopener">
+            <span data-i18n="cta">▶ Get it on Google Play</span>
+        </a>
         <a href="../../privacy/#meter-scout" class="cta-alt">
             <span data-i18n="end.cta">🔒 How Meter Scout handles your data →</span>
         </a>
@@ -519,7 +526,7 @@
         <a href="https://www.instagram.com/veriataxinteractive/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://youtube.com/@veriataxinteractive" target="_blank" rel="noopener">YouTube</a>
     </div>
-    <p>&copy; 2026 Veriatax Interactive. <span data-i18n="footer.rights">All rights reserved.</span></p>
+    <p>&copy; 2027 Veriatax Interactive. <span data-i18n="footer.rights">All rights reserved.</span></p>
     <p>&#128274; <span data-i18n="footer.notrack">No tracking or advertising cookies are used.</span></p>
 </footer>
 <!-- /gemeinsam:fusszeile -->
@@ -537,34 +544,34 @@ const pageTrans = {
         "tagline": "Reicht dein Abschlag?",
         "genre": "Zählerstände & Abschlag-Check",
         "desc": "Trag deine Zählerstände, deinen Tarif und den vereinbarten Abschlag ein. Meter Scout zeigt dir die geschätzten Kosten und ob du mit einer Nachzahlung oder einem Guthaben rechnen kannst. Du siehst auch, um wie viel du die verbleibenden Abschläge anpassen könntest.",
-        "status": "In Entwicklung",
+        "status": "Jetzt verfügbar",
         "b.free": "Gratis + Pro-Einmalkauf",
         "b.offline": "Funktioniert offline",
         "b.noads": "Ohne Konto, ohne Werbung",
         "b.lang": "Deutsch & Englisch",
-        "cta": "Demnächst auf Google Play",
-        "heroNote": "Derzeit im Test. Gratisversion: bis zu drei Zähler in einer Wohnung oder einem Haus.",
+        "cta": "▶ Jetzt auf Google Play",
+        "heroNote": "Gratisversion: bis zu drei Zähler in einer Wohnung oder einem Haus.",
         "shots": "Bildschirmfotos",
         "f1t": "Abschlag-Check",
-        "f1d": "Geschätzte Kosten im Abrechnungszeitraum, die erwartete Nachzahlung oder das Guthaben und wie du die restlichen Abschläge anpassen könntest. Klar gekennzeichnet als Schätzung, nicht als Abrechnung.",
+        "f1d": "Geschätzte Kosten im Abrechnungszeitraum, die erwartete Nachzahlung oder das Guthaben und wie du die restlichen Abschläge anpassen könntest. Boni aus deinem Vertrag rechnet die App mit ein. Klar gekennzeichnet als Schätzung, nicht als Abrechnung.",
         "f2t": "Strom, Gas, Wasser, Wärme",
-        "f2d": "Erfasse jede dieser Zählerarten. Gas zeigt die App wahlweise in m³ oder in kWh, mit Brennwert und Zustandszahl.",
+        "f2d": "Erfasse jede dieser Zählerarten. Wasserzähler ordnest du Räumen zu, warm oder kalt, und trägst Trinkwasser und Abwasser getrennt ein. Gas siehst du in m³ oder kWh.",
         "f3t": "Verbrauchsverlauf",
-        "f3d": "Dein Verbrauch nach Tag, Monat oder Jahr.",
+        "f3d": "Dein Verbrauch nach Tag, Monat oder Jahr, auch im Vergleich zum geplanten Jahresverbrauch aus deinem Vertrag.",
         "f4t": "Ableseerinnerung",
-        "f4d": "Auf Wunsch eine monatliche Erinnerung, geplant als lokale Benachrichtigung auf deinem Handy.",
+        "f4d": "Auf Wunsch eine monatliche Erinnerung, geplant als lokale Benachrichtigung auf deinem Handy. Mit Pro auch für offene Boni.",
         "f5t": "Sicherung & Export",
-        "f5d": "Sichere alle Daten als JSON-Datei oder exportiere deine Ablesungen als CSV. Das Ziel wählst du über das Teilen-Menü von Android.",
+        "f5d": "Sichere alle Daten als JSON-Datei oder importiere und exportiere deine Ablesungen als CSV. Das Ziel wählst du über das Teilen-Menü von Android.",
         "f6t": "Ohne Konto, Werbung und Tracking",
         "f6d": "Deine Daten liegen auf deinem Gerät. Wie die App damit umgeht, steht in der ",
         "f6link": "Datenschutzerklärung",
         "f7t": "Pro als Einmalkauf",
-        "f7d": "Alle Zähler prüfen, mehrere Wohnungen oder Häuser verwalten, Zweitarifzähler nutzen, den Verbrauch mit dem Vorjahr vergleichen, den geschätzten Erlös der PV-Einspeisung sehen und das Startbildschirm-Widget verwenden. Kein Abo.",
+        "f7d": "Beliebig viele Zähler und Objekte, Gesamtkosten, HT/NT-Zähler, Vorjahresvergleich, PV-Einspeisung und Startbildschirm-Widget. Dazu Rechner für Warmwasser, Gartenwasser, Heizung und Wärmepumpe. Kein Abo.",
         "f8t": "Hell oder dunkel",
         "f8d": "Hell, dunkel oder passend zum Gerät. Mit Pro kommen zwei weitere Farbthemen dazu.",
         "f9t": "Deutsch & Englisch",
         "f9d": "Die App folgt der Sprache deines Handys, oder du wählst sie in den Einstellungen.",
-        "end.line": "Meter Scout ist noch im Test und kommt bald auf Google Play.",
+        "end.line": "Für bis zu drei Zähler kostenlos, kein Konto nötig.",
         "end.cta": "🔒 So geht Meter Scout mit deinen Daten um →"
     },
     "en": {
@@ -572,34 +579,34 @@ const pageTrans = {
         "tagline": "Will your payments cover your bill?",
         "genre": "Meter readings & bill check",
         "desc": "Enter your meter readings, tariff and agreed monthly payments. Meter Scout estimates the total, shows how much you may owe or get back, and suggests an adjustment to your remaining payments.",
-        "status": "In Development",
+        "status": "Available Now",
         "b.free": "Free + one-time Pro",
         "b.offline": "Works offline",
         "b.noads": "No account, no ads",
         "b.lang": "German & English",
-        "cta": "Coming Soon on Google Play",
-        "heroNote": "Currently in testing. Free version: up to three meters at one property.",
+        "cta": "▶ Get it on Google Play",
+        "heroNote": "Free version: up to three meters at one property.",
         "shots": "Screenshots",
         "f1t": "Bill check",
-        "f1d": "Estimated costs for the billing period, the expected amount due or credit, and how much to adjust your remaining payments. Clearly marked as an estimate, not a bill.",
+        "f1d": "Estimated costs for the billing period, the expected amount due or credit, and how much to adjust your remaining payments. Includes bonuses from your contract. Clearly marked as an estimate, not a bill.",
         "f2t": "Electricity, gas, water, heat",
-        "f2d": "Record any of them. Gas can be shown in m³ or in kWh using your calorific value and conversion factor.",
+        "f2d": "Record any of them. Label water meters by room, hot or cold, and enter drinking water and wastewater separately. Gas is shown in m³ or kWh.",
         "f3t": "Usage history",
-        "f3d": "Follow your consumption by day, month or year.",
+        "f3d": "Follow your consumption by day, month or year and compare it with the annual usage in your contract.",
         "f4t": "Reading reminder",
-        "f4d": "An optional monthly reminder, scheduled as a local notification on your phone.",
+        "f4d": "An optional monthly reminder, scheduled as a local notification on your phone. With Pro, also for pending bonuses.",
         "f5t": "Backup & export",
-        "f5d": "Back up all data as a JSON file or export readings as CSV, and choose where they go via Android’s share menu.",
+        "f5d": "Back up all data as a JSON file, or import and export readings as CSV. You choose where files go via Android’s share menu.",
         "f6t": "No account, no ads, no tracking",
         "f6d": "Your data is stored on your device. How the app handles it is explained in the ",
         "f6link": "privacy policy",
         "f7t": "Pro as a one-time purchase",
-        "f7d": "Check all your meters, manage several properties, use dual-rate electricity meters, compare usage with the previous year, see estimated solar export earnings and add the home screen widget. No subscription.",
+        "f7d": "Unlimited meters and properties, total costs, dual-rate meters, previous-year comparison, solar export and home screen widget. Plus calculators for hot water, garden water, heating and heat pumps. No subscription.",
         "f8t": "Light or dark",
         "f8d": "Light, dark or matching your device. Pro adds two more colour themes.",
         "f9t": "German & English",
         "f9d": "The app follows your phone’s language, or you choose one in the settings.",
-        "end.line": "Meter Scout is still in testing and will be available on Google Play soon.",
+        "end.line": "Free for up to three meters, no account required.",
         "end.cta": "🔒 How Meter Scout handles your data →"
     }
 };
