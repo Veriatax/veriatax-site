@@ -410,10 +410,10 @@ Object.assign(BAUSTEINE, {
 const SITEMAP = [
   ['', '2026-11-27', '1.0'],
   ['games/flame-leap-lion/', '2026-12-30', '0.9'],
-  ['tools/meter-scout/', '2026-11-27', '0.8'],
+  ['tools/meter-scout/', '2027-01-02', '0.8'],
   ['games/mindforge/', '2026-11-27', '0.8'],
   ['music/', null, '0.8'],
-  ['privacy/', '2026-12-30', '0.4'],
+  ['privacy/', '2027-01-02', '0.4'],
   ['licenses/', '2026-12-30', '0.3'],
   ['impressum/', '2026-12-29', '0.4'],
 ];
